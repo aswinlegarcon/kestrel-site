@@ -12,6 +12,13 @@ const Pricing = lazy(() => import('./pages/Pricing'));
 const Teams = lazy(() => import('./pages/Teams'));
 const AI = lazy(() => import('./pages/AI'));
 const Changelog = lazy(() => import('./pages/Changelog'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Manifesto = lazy(() => import('./pages/Manifesto'));
+const Download = lazy(() => import('./pages/Download'));
+const Docs = lazy(() => import('./pages/Docs'));
+const About = lazy(() => import('./pages/About'));
+const Legal = lazy(() => import('./pages/Legal'));
 const Styleguide = lazy(() => import('./pages/Styleguide'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -74,6 +81,16 @@ export default function App() {
               <Route path="ai" element={<AI />} />
               <Route path="pro" element={<Navigate to="/pricing" replace />} />
               <Route path="changelog" element={<Changelog />} />
+              <Route path="blog" element={<Blog />} />
+              <Route path="blog/:slug" element={<BlogPost />} />
+              <Route path="manifesto" element={<Manifesto />} />
+              <Route path="download" element={<Download />} />
+              <Route path="docs" element={<Docs />} />
+              <Route path="about" element={<About />} />
+              <Route path="legal/privacy" element={<Legal doc="privacy" />} />
+              <Route path="legal/terms" element={<Legal doc="terms" />} />
+              <Route path="privacy" element={<Navigate to="/legal/privacy" replace />} />
+              <Route path="terms" element={<Navigate to="/legal/terms" replace />} />
               <Route path="styleguide" element={<Styleguide />} />
               <Route path="*" element={<NotFound />} />
             </Route>

@@ -6,7 +6,7 @@
 | 1. Research and design system | done | 2026-12-20 00:39 |
 | 2. Foundation | done | 2026-12-20 00:48 |
 | 3. Home page | done | 2026-12-20 00:57 |
-| 4. All other pages | pending | |
+| 4. All other pages | done | 2026-12-20 01:09 |
 | 5. Polish and motion | pending | |
 | 6. Verification loop | pending | |
 | 7. Deploy to Netlify | pending | |
@@ -18,3 +18,4 @@
 - 2026-12-20 00:39 Phase 1: captured 32 reference pages at 1440px and 390px (screenshots and computed-style dumps kept locally in `/research`, which is git-ignored), wrote the analysis, wrote `DESIGN_SYSTEM.md`.
 - 2026-12-20 00:48 Phase 2: Tailwind tokens, global CSS and utilities, 14 UI components, navbar with mobile drawer, footer, command palette, `/styleguide`, starter 404.
 - 2026-12-20 00:57 Phase 3: home page with 11 sections: hero with the typing launcher demo, social proof, launch and clipboard feature rows, automate bento, extensions showcase, Kestrel AI, shortcut key cluster, testimonials, pricing teaser, final CTA.
+- 2026-12-20 01:09 Phase 4: `/extensions` (42 invented extensions, search, category chips, sort), `/pricing` (billing toggle, plans, enterprise, comparison table, FAQ), `/teams`, `/ai`, `/changelog` (6 releases, platform filter), `/blog` and `/blog/:slug` (7 posts), `/manifesto`, `/download` (OS detection), `/docs`, `/about`, `/legal/privacy`, `/legal/terms`, custom 404.

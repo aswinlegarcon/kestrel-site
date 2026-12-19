@@ -37,3 +37,14 @@ Choices made without asking, with the reason for each.
 - **Extension cards put "Install" in the footer row**, because at four columns the name was being truncated next to it.
 - **`.grid > *` and `.flex > *` get `min-width: 0` globally**, and sections clip horizontal overflow, which removed the mobile overflow caused by long code lines and decorative glows.
 - **Full-page screenshots sometimes show blank patches** where a blurred or animated layer was mid-frame. Viewport screenshots of the same spot are correct, so those are treated as the source of truth during review.
+
+## Phase 4: other pages
+- **`/ai` was built; `/pro` redirects to `/pricing`.** The brief allows either. The paid-plan pitch lives on the pricing page, so a separate `/pro` page would repeat it.
+- **`/privacy` and `/terms` redirect to `/legal/privacy` and `/legal/terms`**, so the short URLs people guess also work.
+- **The blog has seven posts, not three**: three long reads and four shorter notes, so every card in the list opens a real page.
+- **Blog post bodies are plain data blocks** (paragraph, heading, list, code, quote) rendered by one component, not hand-written JSX per post.
+- **The download button does not download anything.** Clicking it shows a note that Kestrel is fictional. The terminal install command uses the reserved `get.kestrel.example` host and says so.
+- **Legal pages carry a visible notice** that they are sample text for a design study and not real legal documents.
+- **Docs guide cards are informational, not links**, because there are no guide pages behind them. The quick start, guide filter and API list are all live.
+- **AI model names are invented** (Kite, Peregrine). No real model or provider is named.
+- **Extension, changelog, pricing and blog content live in `src/data/`** so pages stay presentational.
