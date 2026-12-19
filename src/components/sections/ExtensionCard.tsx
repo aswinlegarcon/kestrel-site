@@ -15,13 +15,20 @@ export function ExtensionGlyph({ ext, size = 44 }: { ext: Pick<Extension, 'icon'
   );
 }
 
-export function ExtensionCard({ ext, compact, className }: { ext: Extension; compact?: boolean; className?: string }) {
+type CardProps = {
+  ext: Extension;
+  compact?: boolean;
+  className?: string;
+  /** Heading level, so the card fits the page outline. */ as?: 'h2' | 'h3';
+};
+
+export function ExtensionCard({ ext, compact, className, as: Heading = 'h3' }: CardProps) {
   return (
     <Card className={cn('h-full', className)} innerClassName="flex h-full flex-col p-5">
       <div className="flex items-center gap-3.5">
         <ExtensionGlyph ext={ext} />
         <div className="min-w-0 flex-1">
-          <h3 className="flex items-center gap-1.5 text-[15px] font-semibold text-fg">
+          <Heading className="flex items-center gap-1.5 text-[15px] font-semibold text-fg">
             <span className="truncate">{ext.name}</span>
             {ext.official && (
               <span title="Built by Kestrel" className="grid size-4 shrink-0 place-items-center rounded-full bg-violet-500 text-white">
@@ -29,7 +36,7 @@ export function ExtensionCard({ ext, compact, className }: { ext: Extension; com
                 <span className="sr-only">Official</span>
               </span>
             )}
-          </h3>
+          </Heading>
           <p className="truncate font-mono text-[11px] text-fg-subtle">by {ext.author}</p>
         </div>
         {!compact && (

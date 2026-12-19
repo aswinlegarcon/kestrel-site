@@ -172,7 +172,7 @@ export default function Extensions() {
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((ext) => (
                 <li key={ext.id}>
-                  <ExtensionCard ext={ext} />
+                  <ExtensionCard ext={ext} as="h2" />
                 </li>
               ))}
             </ul>

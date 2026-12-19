@@ -5,10 +5,10 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { Icon } from '../ui/Icon';
 
-type Props = { plan: Plan; yearly?: boolean; compact?: boolean };
+type Props = { plan: Plan; yearly?: boolean; compact?: boolean; /** Heading level, so the card fits the page outline. */ as?: 'h2' | 'h3' };
 
 /** Plan card shared by the home page teaser and /pricing. */
-export function PlanCard({ plan, yearly = true, compact }: Props) {
+export function PlanCard({ plan, yearly = true, compact, as: Heading = 'h3' }: Props) {
   const price = yearly ? plan.yearly : plan.monthly;
   const paid = plan.monthly > 0;
   const items = compact ? plan.highlights.slice(0, 4) : plan.highlights;
@@ -26,7 +26,7 @@ export function PlanCard({ plan, yearly = true, compact }: Props) {
         />
       )}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-fg">{plan.name}</h3>
+        <Heading className="text-lg font-semibold text-fg">{plan.name}</Heading>
         {plan.featured && (
           <Badge tone="violet" dot>
             Most popular

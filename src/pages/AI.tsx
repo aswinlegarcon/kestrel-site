@@ -284,6 +284,9 @@ export default function AI() {
             />
           </Reveal>
           <Reveal delay={0.1} className="mt-12">
+            <p className="mb-3 flex items-center gap-2 font-mono text-[11px] text-fg-subtle md:hidden">
+              <Icon name="swap" size={12} /> Swipe sideways to see every column
+            </p>
             <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
               <table className="w-full min-w-[680px] border-separate border-spacing-0 overflow-hidden rounded-xl bg-ink-800/60 text-sm shadow-card">
                 <caption className="sr-only">Models available in Kestrel AI</caption>

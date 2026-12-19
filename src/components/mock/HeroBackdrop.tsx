@@ -36,7 +36,7 @@ export function HeroBackdrop() {
       </div>
 
       {/* floating keycaps */}
-      <div className="absolute inset-0 hidden lg:block">
+      <div className="absolute inset-0 hidden xl:block">
         {KEYS.map((k) => (
           <span
             key={k.label}

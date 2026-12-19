@@ -12,16 +12,18 @@ type RevealProps = {
   /** Distance to rise, in px. */
   y?: number;
   as?: 'div' | 'li' | 'span';
+  /** Keep the content fully opaque and only rise and sharpen. Use where text must stay legible mid-animation. */
+  solid?: boolean;
 };
 
 /** Fades and rises its children into place the first time they scroll into view. */
-export function Reveal({ children, className, delay = 0, y = 18, as = 'div' }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 18, as = 'div', solid }: RevealProps) {
   const reduce = useReducedMotion();
   const Tag = m[as];
   return (
     <Tag
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y, filter: 'blur(6px)' }}
+      initial={reduce ? { opacity: solid ? 1 : 0 } : { opacity: solid ? 1 : 0, y, filter: 'blur(6px)' }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reduce ? 0.3 : 0.7, ease: EASE, delay, opacity: { duration: 0.4, ease: 'easeOut', delay } }}

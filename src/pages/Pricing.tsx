@@ -94,7 +94,7 @@ export default function Pricing() {
           <div className="grid items-stretch gap-5 lg:grid-cols-3">
             {PLANS.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.07}>
-                <PlanCard plan={p} yearly={yearly} />
+                <PlanCard plan={p} yearly={yearly} as="h2" />
               </Reveal>
             ))}
           </div>
@@ -130,6 +130,9 @@ export default function Pricing() {
             <SectionHeading eyebrow="Compare" title="Every feature, side by side" />
           </Reveal>
           <Reveal delay={0.1} className="mt-12">
+            <p className="mb-3 flex items-center gap-2 font-mono text-[11px] text-fg-subtle md:hidden">
+              <Icon name="swap" size={12} /> Swipe sideways to see every column
+            </p>
             <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
               <table className="w-full min-w-[640px] border-separate border-spacing-0 text-sm">
                 <caption className="sr-only">Feature comparison across the Free, Pro and Team plans</caption>

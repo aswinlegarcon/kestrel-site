@@ -50,7 +50,7 @@ function Shell() {
       <ScrollManager />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="min-h-[80vh]" />}>
+        <Suspense fallback={<div className="min-h-screen" />}>
           <m.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }}>
             <Outlet />
           </m.div>

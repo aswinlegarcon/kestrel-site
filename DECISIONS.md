@@ -58,3 +58,13 @@ Choices made without asking, with the reason for each.
 - **Reveal animations fade opacity in 0.4s** while the rise and unblur take 0.7s, which shortens the moment text is at low contrast.
 - **Prettier was added** (`npm run format`) with single quotes and a 140 character line width.
 - **Reduced motion:** a global CSS rule cuts animation and transition durations, Framer Motion runs with `reducedMotion="user"`, and each scripted demo checks `useReducedMotion` and renders a still frame.
+
+## Phase 6: verification
+- **Screenshots and checks ran through Playwright scripts** (overflow detection, console and network capture, link crawl, interaction tests), with spot checks in the in-app browser. The scripts cover every route at every width in one pass, which the in-app browser cannot do.
+- **Lighthouse ran against `vite preview`** (the production build on localhost) using the cached Chromium, with default mobile emulation and throttling.
+- **The closing call-to-action reveals without fading.** Lighthouse's contrast audit kept catching its button part-way through the fade. `Reveal` gained a `solid` option that rises and sharpens while staying fully opaque.
+- **Plan and extension cards take a heading level.** On `/pricing` and `/extensions` they are `h2` because they sit directly under the page `h1`; on the home page they stay `h3` under a section `h2`.
+- **The route-loading fallback is a full screen tall**, so the footer is never on screen while a lazy page loads. That removed a 0.07 layout shift on every inner page.
+- **`/download` keeps its lead text fixed** and shows the detected platform on its own fixed-height line, which removed a 0.10 layout shift when detection finished.
+- **The 404 page scores 66 for SEO on purpose.** It is marked `noindex`, which is correct for a page that should not be indexed, and Lighthouse counts that against it.
+- **Inner pages have a later largest paint than the home page** (about 2.7 s against 0.9 s in the throttled test) because each is a lazily loaded chunk. Performance still scores 95 or more, so the smaller first download was kept.

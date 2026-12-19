@@ -32,7 +32,7 @@ export function CtaBand({
         <div className="absolute left-1/2 top-1/2 h-[260px] w-[420px] -translate-y-1/3 translate-x-[10%] rounded-full bg-cyan-400/[0.12] blur-[100px]" />
       </div>
       <Container className="text-center">
-        <Reveal>
+        <Reveal solid>
           <div className="mb-10 flex items-center justify-center gap-3" aria-hidden>
             <Kbd size="xl" glow className="animate-pulse-glow">
               {modKey(os)}

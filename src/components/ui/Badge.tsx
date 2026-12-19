@@ -19,7 +19,7 @@ export function Badge({ children, tone = 'neutral', dot, className }: Props) {
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] ring-1 ring-inset',
+        'inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] ring-1 ring-inset',
         tones[tone],
         className,
       )}

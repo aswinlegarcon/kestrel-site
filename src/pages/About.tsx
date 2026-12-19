@@ -96,14 +96,12 @@ export default function About() {
         <Container>
           <dl className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {NUMBERS.map((n, i) => (
-              <Reveal key={n.l} delay={i * 0.06}>
-                <div className="rounded-xl bg-ink-800/60 p-6 text-center shadow-card">
-                  <dt className="sr-only">{n.l}</dt>
-                  <dd>
-                    <span className="block text-4xl font-semibold tracking-tight md:text-5xl">{n.v}</span>
-                    <span className="mt-2 block text-sm text-fg-subtle">{n.l}</span>
-                  </dd>
-                </div>
+              <Reveal key={n.l} delay={i * 0.06} className="rounded-xl bg-ink-800/60 p-6 text-center shadow-card">
+                <dt className="sr-only">{n.l}</dt>
+                <dd>
+                  <span className="block text-4xl font-semibold tracking-tight md:text-5xl">{n.v}</span>
+                  <span className="mt-2 block text-sm text-fg-subtle">{n.l}</span>
+                </dd>
               </Reveal>
             ))}
           </dl>

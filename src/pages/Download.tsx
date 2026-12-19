@@ -109,12 +109,15 @@ export default function Download() {
             <h1 className="text-h1">
               Get Kestrel for <GradientText>{build.name}</GradientText>
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-lead text-fg-muted">
+            <p className="mx-auto mt-5 max-w-xl text-lead text-fg-muted">Free for personal use, forever, with no account.</p>
+            <p className="mt-3 h-5 font-mono text-xs text-fg-subtle" aria-live="polite">
               {os === 'mobile'
-                ? 'Kestrel is a desktop app. Open this page on your computer, or pick a platform below to see what you will get.'
+                ? 'Kestrel is a desktop app. Pick a platform to see what you will get.'
                 : detected && !picked
-                  ? `We think you are on ${build.name}. Free for personal use, forever, with no account.`
-                  : 'Free for personal use, forever, with no account.'}
+                  ? `Detected ${build.name} from your browser`
+                  : picked
+                    ? `Showing the ${build.name} build`
+                    : '\u00a0'}
             </p>
           </Reveal>
 
