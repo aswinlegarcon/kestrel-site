@@ -17,15 +17,39 @@ const NUMBERS = [
 ];
 
 const TIMELINE = [
-  { year: '2022', title: 'A weekend script', text: 'Marta and Ravi write a launcher for themselves because the one they used took 200 ms to open. It is 600 lines long.' },
-  { year: '2023', title: 'Public beta on macOS', text: 'Four thousand people join the waitlist in a week. The clipboard timeline ships and becomes the most used feature.' },
-  { year: '2024', title: 'The Aviary opens', text: 'The extension API goes public alongside the Windows build. The first hundred extensions arrive in a month.' },
-  { year: '2025', title: 'Kestrel for teams', text: 'Shared commands and private registries. The company becomes profitable and stays that way.' },
-  { year: '2026', title: 'Kestrel 3 and Kestrel AI', text: 'One codebase for three platforms, a 28 ms bar, and an assistant that can run your commands.' },
+  {
+    year: '2022',
+    title: 'A weekend script',
+    text: 'Marta and Ravi write a launcher for themselves because the one they used took 200 ms to open. It is 600 lines long.',
+  },
+  {
+    year: '2023',
+    title: 'Public beta on macOS',
+    text: 'Four thousand people join the waitlist in a week. The clipboard timeline ships and becomes the most used feature.',
+  },
+  {
+    year: '2024',
+    title: 'The Aviary opens',
+    text: 'The extension API goes public alongside the Windows build. The first hundred extensions arrive in a month.',
+  },
+  {
+    year: '2025',
+    title: 'Kestrel for teams',
+    text: 'Shared commands and private registries. The company becomes profitable and stays that way.',
+  },
+  {
+    year: '2026',
+    title: 'Kestrel 3 and Kestrel AI',
+    text: 'One codebase for three platforms, a 28 ms bar, and an assistant that can run your commands.',
+  },
 ];
 
 const VALUES: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'gauge', title: 'Measure it', text: 'Opinions are welcome; benchmarks win. If we say something is fast, there is a number behind it.' },
+  {
+    icon: 'gauge',
+    title: 'Measure it',
+    text: 'Opinions are welcome; benchmarks win. If we say something is fast, there is a number behind it.',
+  },
   { icon: 'heart', title: 'Use it daily', text: 'Everyone here runs the nightly build. Bugs get fixed fastest by the people they annoy.' },
   { icon: 'chat', title: 'Write it down', text: 'We work across time zones, so decisions live in documents, not in meetings.' },
   { icon: 'shield', title: 'Respect the user', text: 'No dark patterns, no data we do not need, no feature that exists to move a metric.' },
@@ -51,7 +75,8 @@ const ROLES = [
 export default function About() {
   useSeo({
     title: 'About',
-    description: 'Kestrel is built by a team of nineteen across four time zones. Our story, our values, the people, and how to work with us.',
+    description:
+      'Kestrel is built by a team of nineteen across four time zones. Our story, our values, the people, and how to work with us.',
     path: '/about',
   });
 
@@ -92,12 +117,12 @@ export default function About() {
             <h2 className="text-h2">It started as an argument about 200 milliseconds.</h2>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-fg-muted">
               <p>
-                In 2022 two of us were pairing on a build system and kept losing our place every time we switched tools. One of us
-                timed the launcher we were using. It took a fifth of a second to appear. We spent the weekend writing our own.
+                In 2022 two of us were pairing on a build system and kept losing our place every time we switched tools. One of us timed the
+                launcher we were using. It took a fifth of a second to appear. We spent the weekend writing our own.
               </p>
               <p>
-                That script grew into Kestrel. We never raised a large round, so the product had to pay for itself early, which
-                turned out to be a good discipline: the things we build are the things people are willing to pay for.
+                That script grew into Kestrel. We never raised a large round, so the product had to pay for itself early, which turned out
+                to be a good discipline: the things we build are the things people are willing to pay for.
               </p>
             </div>
             <Button to="/manifesto" variant="secondary" arrow className="mt-8">
@@ -146,8 +171,17 @@ export default function About() {
             {TEAM.map((p, i) => (
               <Reveal as="li" key={p.name} delay={(i % 4) * 0.05}>
                 <div className="rounded-xl bg-ink-800/60 p-5 text-center shadow-card">
-                  <span aria-hidden className={cn('mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br text-lg font-semibold text-ink-950', p.tint)}>
-                    {p.name.split(' ').map((n) => n[0]).join('')}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br text-lg font-semibold text-ink-950',
+                      p.tint,
+                    )}
+                  >
+                    {p.name
+                      .split(' ')
+                      .map((n) => n[0])
+                      .join('')}
                   </span>
                   <p className="mt-4 text-[15px] font-medium text-fg">{p.name}</p>
                   <p className="mt-0.5 text-[13px] text-fg-subtle">{p.role}</p>
@@ -161,7 +195,11 @@ export default function About() {
       <Section id="hiring" className="scroll-mt-16 !pt-0">
         <Container size="narrow">
           <Reveal>
-            <SectionHeading eyebrow="Careers" title="We hire slowly, and it shows" lead="Three open roles. Remote, four-day focus weeks, and a hardware budget that takes keyboards seriously." />
+            <SectionHeading
+              eyebrow="Careers"
+              title="We hire slowly, and it shows"
+              lead="Three open roles. Remote, four-day focus weeks, and a hardware budget that takes keyboards seriously."
+            />
           </Reveal>
           <ul className="mt-10 divide-y divide-white/[0.07] rounded-xl bg-ink-800/60 shadow-card">
             {ROLES.map((r) => (
@@ -206,7 +244,9 @@ export default function About() {
               <Card id="contact" tone="cyan" className="h-full scroll-mt-24" innerClassName="p-7 md:p-9">
                 <Icon name="mail" size={24} className="text-cyan-300" />
                 <h2 className="mt-5 text-h3">Contact</h2>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted">A person reads every message. These addresses use a reserved example domain, because Kestrel is fictional.</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+                  A person reads every message. These addresses use a reserved example domain, because Kestrel is fictional.
+                </p>
                 <dl className="mt-6 space-y-3 border-t border-white/[0.06] pt-5 text-sm">
                   {[
                     ['Sales and teams', 'flock@kestrel.example'],

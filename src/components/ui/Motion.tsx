@@ -24,7 +24,7 @@ export function Reveal({ children, className, delay = 0, y = 18, as = 'div' }: R
       initial={reduce ? { opacity: 0 } : { opacity: 0, y, filter: 'blur(6px)' }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: reduce ? 0.3 : 0.7, ease: EASE, delay }}
+      transition={{ duration: reduce ? 0.3 : 0.7, ease: EASE, delay, opacity: { duration: 0.4, ease: 'easeOut', delay } }}
     >
       {children}
     </Tag>

@@ -30,7 +30,8 @@ const base =
   'disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-violet-600 text-white shadow-button hover:bg-[#7757FA] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(0,0,0,0.25),0_0_0_1px_rgba(152,129,255,0.8),0_14px_36px_-10px_rgba(124,92,255,0.95)]',
+  primary:
+    'bg-violet-600 text-white shadow-button hover:bg-[#7757FA] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(0,0,0,0.25),0_0_0_1px_rgba(152,129,255,0.8),0_14px_36px_-10px_rgba(124,92,255,0.95)]',
   secondary:
     'bg-white/[0.06] text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_0_1px_rgba(255,255,255,0.1)] hover:bg-white/[0.11] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_0_1px_rgba(255,255,255,0.18)]',
   ghost: 'text-fg-muted hover:bg-white/[0.06] hover:text-fg',
@@ -42,18 +43,7 @@ const sizes: Record<Size, string> = {
   lg: 'h-12 px-6 text-[15px]',
 };
 
-export function Button({
-  children,
-  variant = 'primary',
-  size = 'md',
-  to,
-  href,
-  icon,
-  arrow,
-  className,
-  type = 'button',
-  ...rest
-}: Props) {
+export function Button({ children, variant = 'primary', size = 'md', to, href, icon, arrow, className, type = 'button', ...rest }: Props) {
   const cls = cn(base, variants[variant], sizes[size], className);
   const content = (
     <>

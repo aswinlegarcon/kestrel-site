@@ -47,8 +47,10 @@ export function HeroBackdrop() {
               className={cn(
                 'grid size-14 place-items-center rounded-lg bg-gradient-to-b from-ink-600 to-ink-700 text-fg-muted shadow-key xl:size-16',
                 /^[^\w\s]$/u.test(k.label) ? 'font-sans text-xl xl:text-2xl' : 'font-mono text-base xl:text-lg',
-                k.glow === 'violet' && 'text-white [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(124,92,255,0.6),0_3px_0_#050508,0_0_36px_-2px_rgba(124,92,255,0.8)]',
-                k.glow === 'cyan' && 'text-white [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(46,230,214,0.5),0_3px_0_#050508,0_0_36px_-2px_rgba(46,230,214,0.6)]',
+                k.glow === 'violet' &&
+                  'text-white [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(124,92,255,0.6),0_3px_0_#050508,0_0_36px_-2px_rgba(124,92,255,0.8)]',
+                k.glow === 'cyan' &&
+                  'text-white [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(46,230,214,0.5),0_3px_0_#050508,0_0_36px_-2px_rgba(46,230,214,0.6)]',
               )}
               style={{ transform: `rotate(${k.rotate}deg)`, opacity: 0.85 }}
             >

@@ -52,7 +52,10 @@ function Orbit() {
               <div key={p.initials} className="absolute inset-0" style={{ transform: `rotate(${p.angle}deg)` }}>
                 <div className="absolute left-1/2 top-0 -ml-5 -mt-5" style={{ transform: `rotate(${-p.angle}deg)` }}>
                   <div
-                    className={cn('grid size-10 animate-orbit-reverse place-items-center rounded-full bg-gradient-to-br text-xs font-semibold text-ink-950 shadow-[0_0_0_3px_#0B0B10,0_0_0_4px_rgba(255,255,255,0.12)]', p.tint)}
+                    className={cn(
+                      'grid size-10 animate-orbit-reverse place-items-center rounded-full bg-gradient-to-br text-xs font-semibold text-ink-950 shadow-[0_0_0_3px_#0B0B10,0_0_0_4px_rgba(255,255,255,0.12)]',
+                      p.tint,
+                    )}
                     style={{ '--orbit-duration': `${ring.duration}s` } as CSSProperties}
                   >
                     {p.initials}
@@ -82,15 +85,28 @@ function SharedMock() {
     <Window title="Flock · Halcyon Engineering" actions={<Badge tone="cyan">62 members</Badge>}>
       <ul className="p-2">
         {SHARED.map((c, i) => (
-          <li key={c.title} className={cn('flex items-center gap-3 rounded-md px-3 py-2.5', i === 0 && 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]')}>
-            <span className={cn('grid size-8 shrink-0 place-items-center rounded-md shadow-ring', i === 0 ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle')}>
+          <li
+            key={c.title}
+            className={cn(
+              'flex items-center gap-3 rounded-md px-3 py-2.5',
+              i === 0 && 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]',
+            )}
+          >
+            <span
+              className={cn(
+                'grid size-8 shrink-0 place-items-center rounded-md shadow-ring',
+                i === 0 ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle',
+              )}
+            >
               <Icon name={c.icon} size={16} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium text-fg">{c.title}</span>
               <span className="block truncate text-xs text-fg-subtle">{c.runs}</span>
             </span>
-            <span className="shrink-0 rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">{c.by}</span>
+            <span className="shrink-0 rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+              {c.by}
+            </span>
           </li>
         ))}
       </ul>
@@ -163,7 +179,12 @@ function BundleMock() {
         <ul className="mt-5 space-y-2.5">
           {BUNDLE.map((b) => (
             <li key={b.text} className="flex items-center gap-3 text-sm">
-              <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', b.done ? 'bg-cyan-400/20 text-cyan-300' : 'shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.2)]')}>
+              <span
+                className={cn(
+                  'grid size-5 shrink-0 place-items-center rounded-full',
+                  b.done ? 'bg-cyan-400/20 text-cyan-300' : 'shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.2)]',
+                )}
+              >
                 {b.done && <Icon name="check" size={11} strokeWidth={2.6} />}
               </span>
               <span className={b.done ? 'text-fg-subtle line-through decoration-white/20' : 'text-fg'}>{b.text}</span>
@@ -182,8 +203,16 @@ function BundleMock() {
 
 const ADMIN: { icon: IconName; title: string; text: string }[] = [
   { icon: 'key', title: 'Single sign-on', text: 'SAML and OIDC with every major identity provider. Enforce it for the whole Flock.' },
-  { icon: 'users', title: 'Directory sync', text: 'Groups in your directory become groups in Kestrel. Offboarding removes access in minutes.' },
-  { icon: 'shield', title: 'Extension allow-list', text: 'Decide which extensions can be installed, and pin the versions you have reviewed.' },
+  {
+    icon: 'users',
+    title: 'Directory sync',
+    text: 'Groups in your directory become groups in Kestrel. Offboarding removes access in minutes.',
+  },
+  {
+    icon: 'shield',
+    title: 'Extension allow-list',
+    text: 'Decide which extensions can be installed, and pin the versions you have reviewed.',
+  },
   { icon: 'eye', title: 'Audit log', text: 'Who ran which shared command, when, and with which arguments. Exportable, kept for a year.' },
   { icon: 'sparkles', title: 'AI policy', text: 'Choose the models people may use, require private mode, or turn AI off for a group.' },
   { icon: 'globe', title: 'Data residency', text: 'Keep synced data in the region you choose, or host the sync service yourself.' },
@@ -192,7 +221,8 @@ const ADMIN: { icon: IconName; title: string; text: string }[] = [
 export default function Teams() {
   useSeo({
     title: 'Kestrel for teams',
-    description: 'Give your whole engineering team one shared toolbox: shared commands, a private extension registry, onboarding bundles, SSO and an audit log.',
+    description:
+      'Give your whole engineering team one shared toolbox: shared commands, a private extension registry, onboarding bundles, SSO and an audit log.',
     path: '/teams',
   });
 
@@ -208,8 +238,7 @@ export default function Teams() {
               One toolbox for <GradientText>the whole Flock.</GradientText>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lead text-fg-muted">
-              The commands your best engineer wrote for themselves, in everyone's bar by this afternoon. Shared, versioned and
-              governed.
+              The commands your best engineer wrote for themselves, in everyone's bar by this afternoon. Shared, versioned and governed.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button to="/pricing" size="lg" icon="users">
@@ -255,8 +284,16 @@ export default function Teams() {
         }
         body="Share any command, snippet or quicklink with a group. It appears in their bar instantly, stays up to date, and shows who maintains it."
         points={[
-          { icon: 'swap', title: 'Versioned and reviewable', text: 'Changes to a shared command go through review, like code. Roll back in one step.' },
-          { icon: 'users', title: 'Scoped to groups', text: 'Platform sees platform commands. Data sees data commands. Nobody scrolls past noise.' },
+          {
+            icon: 'swap',
+            title: 'Versioned and reviewable',
+            text: 'Changes to a shared command go through review, like code. Roll back in one step.',
+          },
+          {
+            icon: 'users',
+            title: 'Scoped to groups',
+            text: 'Platform sees platform commands. Data sees data commands. Nobody scrolls past noise.',
+          },
           { icon: 'gauge', title: 'Usage you can see', text: 'Know which commands the team relies on, and which ones can be retired.' },
         ]}
         mock={<SharedMock />}
@@ -275,8 +312,16 @@ export default function Teams() {
         body="Publish extensions to a registry only your Flock can see. Sign them, require them, and ship updates without anyone lifting a finger."
         points={[
           { icon: 'lock', title: 'Signed releases', text: 'Every version is signed by your organisation key and verified before it runs.' },
-          { icon: 'layers', title: 'Required and optional', text: 'Mark an extension as required and it installs itself on every member machine.' },
-          { icon: 'terminal', title: 'One command to publish', text: 'Publishing from continuous integration is a single line in your pipeline.' },
+          {
+            icon: 'layers',
+            title: 'Required and optional',
+            text: 'Mark an extension as required and it installs itself on every member machine.',
+          },
+          {
+            icon: 'terminal',
+            title: 'One command to publish',
+            text: 'Publishing from continuous integration is a single line in your pipeline.',
+          },
         ]}
         mock={<RegistryMock />}
         link={{ to: '/docs', label: 'How publishing works' }}
@@ -293,8 +338,16 @@ export default function Teams() {
         }
         body="Bundle the extensions, links, snippets and layouts a role needs. New hires accept one invite and their machine is ready to work."
         points={[
-          { icon: 'box', title: 'A bundle per role', text: 'Backend, mobile, data, design: each gets the tools that matter and nothing else.' },
-          { icon: 'flag', title: 'Guided first runs', text: 'Attach a short walkthrough to any command so the first deploy is not a leap of faith.' },
+          {
+            icon: 'box',
+            title: 'A bundle per role',
+            text: 'Backend, mobile, data, design: each gets the tools that matter and nothing else.',
+          },
+          {
+            icon: 'flag',
+            title: 'Guided first runs',
+            text: 'Attach a short walkthrough to any command so the first deploy is not a leap of faith.',
+          },
           { icon: 'clock', title: 'Always current', text: 'Update the bundle and everyone on that role gets the change the same day.' },
         ]}
         mock={<BundleMock />}
@@ -337,7 +390,10 @@ export default function Teams() {
                 “We stopped writing runbooks nobody reads and started shipping commands <GradientText>everybody runs.</GradientText>”
               </blockquote>
               <figcaption className="mt-8 flex items-center justify-center gap-3">
-                <span aria-hidden className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-cyan-600 text-xs font-semibold text-ink-950">
+                <span
+                  aria-hidden
+                  className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-cyan-600 text-xs font-semibold text-ink-950"
+                >
                   TR
                 </span>
                 <span className="text-left">

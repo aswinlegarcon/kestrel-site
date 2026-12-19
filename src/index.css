@@ -178,7 +178,13 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(124, 92, 255, 0.7), rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(46, 230, 214, 0.55));
+    background: linear-gradient(
+      135deg,
+      rgba(124, 92, 255, 0.7),
+      rgba(255, 255, 255, 0.07) 40%,
+      rgba(255, 255, 255, 0.05) 60%,
+      rgba(46, 230, 214, 0.55)
+    );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);

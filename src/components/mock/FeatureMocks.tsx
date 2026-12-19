@@ -71,8 +71,19 @@ export function RankMock() {
       </div>
       <ul className="p-2">
         {RANKED.map((r, i) => (
-          <li key={r.title} className={cn('flex items-center gap-3 rounded-md px-3 py-2.5', i === 0 && 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]')}>
-            <span className={cn('grid size-8 shrink-0 place-items-center rounded-md shadow-ring', i === 0 ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle')}>
+          <li
+            key={r.title}
+            className={cn(
+              'flex items-center gap-3 rounded-md px-3 py-2.5',
+              i === 0 && 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]',
+            )}
+          >
+            <span
+              className={cn(
+                'grid size-8 shrink-0 place-items-center rounded-md shadow-ring',
+                i === 0 ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle',
+              )}
+            >
               <Icon name={r.icon} size={16} />
             </span>
             <span className="min-w-0 flex-1">
@@ -141,13 +152,16 @@ const CLIPS: Clip[] = [
     kind: 'Code',
     preview: (
       <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-fg-muted">
-        <span className="text-violet-300">const</span> retry = <span className="text-violet-300">async</span> (fn, n = <span className="text-amber">3</span>) =&gt; {'{'}
-        {'\n'}  <span className="text-violet-300">try</span> {'{'} <span className="text-violet-300">return await</span> fn(); {'}'}
-        {'\n'}  <span className="text-violet-300">catch</span> (e) {'{'}
-        {'\n'}    <span className="text-violet-300">if</span> (n &lt;= <span className="text-amber">1</span>) <span className="text-violet-300">throw</span> e;
-        {'\n'}    <span className="text-violet-300">return</span> retry(fn, n - <span className="text-amber">1</span>);
-        {'\n'}  {'}'}
-        {'\n'}{'}'};
+        <span className="text-violet-300">const</span> retry = <span className="text-violet-300">async</span> (fn, n ={' '}
+        <span className="text-amber">3</span>) =&gt; {'{'}
+        {'\n'} <span className="text-violet-300">try</span> {'{'} <span className="text-violet-300">return await</span> fn(); {'}'}
+        {'\n'} <span className="text-violet-300">catch</span> (e) {'{'}
+        {'\n'} <span className="text-violet-300">if</span> (n &lt;= <span className="text-amber">1</span>){' '}
+        <span className="text-violet-300">throw</span> e;
+        {'\n'} <span className="text-violet-300">return</span> retry(fn, n - <span className="text-amber">1</span>);
+        {'\n'} {'}'}
+        {'\n'}
+        {'}'};
       </pre>
     ),
   },
@@ -181,7 +195,11 @@ const CLIPS: Clip[] = [
     label: 'kubectl logs -f deploy/checkout --since=10m',
     meta: 'Terminal · 1 h ago',
     kind: 'Command',
-    preview: <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-cyan-300">$ kubectl logs -f deploy/checkout \{'\n'}    --since=10m</pre>,
+    preview: (
+      <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-cyan-300">
+        $ kubectl logs -f deploy/checkout \{'\n'} --since=10m
+      </pre>
+    ),
   },
   {
     icon: 'lock',
@@ -234,7 +252,12 @@ export function ClipboardMock() {
                   i === active ? 'bg-violet-500/[0.15] shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]' : 'hover:bg-white/[0.04]',
                 )}
               >
-                <span className={cn('grid size-7 shrink-0 place-items-center rounded-md shadow-ring', i === active ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle')}>
+                <span
+                  className={cn(
+                    'grid size-7 shrink-0 place-items-center rounded-md shadow-ring',
+                    i === active ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.05] text-fg-subtle',
+                  )}
+                >
                   <Icon name={c.icon} size={14} />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -247,12 +270,20 @@ export function ClipboardMock() {
         </ul>
         <div className="hidden min-h-[300px] flex-col p-4 sm:flex">
           <div className="mb-3 flex items-center justify-between">
-            <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">{clip.kind}</span>
+            <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+              {clip.kind}
+            </span>
             <span className="font-mono text-[10px] text-fg-faint">
               {active + 1} / {CLIPS.length}
             </span>
           </div>
-          <m.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }} className="flex-1">
+          <m.div
+            key={active}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="flex-1"
+          >
             {clip.preview}
           </m.div>
           <div className="mt-4 flex items-center gap-3 border-t border-white/[0.06] pt-3 text-[11px] text-fg-subtle">
@@ -316,12 +347,21 @@ export function SnippetMock() {
 
   const s = SNIPPETS[i];
   return (
-    <div role="img" aria-label="A typed keyword expands into a full snippet." className="rounded-lg bg-ink-950/70 p-4 font-mono text-[13px] leading-relaxed shadow-ring">
+    <div
+      role="img"
+      aria-label="A typed keyword expands into a full snippet."
+      className="rounded-lg bg-ink-950/70 p-4 font-mono text-[13px] leading-relaxed shadow-ring"
+    >
       <p className="text-fg-faint">// reply to the incident thread</p>
       <p className="mt-1 min-h-[44px] text-fg-muted">
         Tracking this as{' '}
         {expanded ? (
-          <m.span initial={{ backgroundColor: 'rgba(46,230,214,0.35)' }} animate={{ backgroundColor: 'rgba(46,230,214,0)' }} transition={{ duration: 0.9 }} className="rounded-sm text-cyan-300">
+          <m.span
+            initial={{ backgroundColor: 'rgba(46,230,214,0.35)' }}
+            animate={{ backgroundColor: 'rgba(46,230,214,0)' }}
+            transition={{ duration: 0.9 }}
+            className="rounded-sm text-cyan-300"
+          >
             {s.out}
           </m.span>
         ) : (
@@ -331,7 +371,13 @@ export function SnippetMock() {
       </p>
       <div className="mt-3 flex flex-wrap gap-2 border-t border-white/[0.06] pt-3">
         {SNIPPETS.map((x, n) => (
-          <span key={x.key} className={cn('rounded-sm px-2 py-1 text-[11px] transition-colors', n === i ? 'bg-violet-500/20 text-violet-200' : 'bg-white/[0.05] text-fg-subtle')}>
+          <span
+            key={x.key}
+            className={cn(
+              'rounded-sm px-2 py-1 text-[11px] transition-colors',
+              n === i ? 'bg-violet-500/20 text-violet-200' : 'bg-white/[0.05] text-fg-subtle',
+            )}
+          >
             {x.key}
           </span>
         ))}
@@ -346,10 +392,42 @@ export function SnippetMock() {
 
 type Box = [left: number, top: number, width: number, height: number];
 const LAYOUTS: { name: string; keys: string[]; boxes: [Box, Box, Box] }[] = [
-  { name: 'Halves + stack', keys: ['⌃', '⌥', 'H'], boxes: [[0, 0, 50, 100], [50, 0, 50, 50], [50, 50, 50, 50]] },
-  { name: 'Thirds', keys: ['⌃', '⌥', 'T'], boxes: [[0, 0, 33.3, 100], [33.3, 0, 33.4, 100], [66.7, 0, 33.3, 100]] },
-  { name: 'Focus + rail', keys: ['⌃', '⌥', 'F'], boxes: [[0, 0, 72, 100], [72, 0, 28, 50], [72, 50, 28, 50]] },
-  { name: 'Centre stage', keys: ['⌃', '⌥', 'C'], boxes: [[18, 8, 64, 84], [0, 0, 18, 100], [82, 0, 18, 100]] },
+  {
+    name: 'Halves + stack',
+    keys: ['⌃', '⌥', 'H'],
+    boxes: [
+      [0, 0, 50, 100],
+      [50, 0, 50, 50],
+      [50, 50, 50, 50],
+    ],
+  },
+  {
+    name: 'Thirds',
+    keys: ['⌃', '⌥', 'T'],
+    boxes: [
+      [0, 0, 33.3, 100],
+      [33.3, 0, 33.4, 100],
+      [66.7, 0, 33.3, 100],
+    ],
+  },
+  {
+    name: 'Focus + rail',
+    keys: ['⌃', '⌥', 'F'],
+    boxes: [
+      [0, 0, 72, 100],
+      [72, 0, 28, 50],
+      [72, 50, 28, 50],
+    ],
+  },
+  {
+    name: 'Centre stage',
+    keys: ['⌃', '⌥', 'C'],
+    boxes: [
+      [18, 8, 64, 84],
+      [0, 0, 18, 100],
+      [82, 0, 18, 100],
+    ],
+  },
 ];
 const TILE = ['bg-violet-500/30 ring-violet-400/50', 'bg-cyan-400/20 ring-cyan-400/40', 'bg-white/[0.08] ring-white/20'];
 const TILE_LABEL = ['editor', 'terminal', 'docs'];
@@ -405,10 +483,15 @@ export function AiChatMock({ className }: { className?: string }) {
     <Window
       title="Kestrel AI"
       className={className}
-      actions={<span className="rounded-sm bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-fg-subtle">private mode · on-device</span>}
+      actions={
+        <span className="rounded-sm bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-fg-subtle">private mode · on-device</span>
+      }
       bodyClassName="space-y-4 p-5"
     >
-      <m.div {...item(0)} className="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-violet-500/20 px-4 py-2.5 text-sm text-fg shadow-[inset_0_0_0_1px_rgba(124,92,255,0.3)]">
+      <m.div
+        {...item(0)}
+        className="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-violet-500/20 px-4 py-2.5 text-sm text-fg shadow-[inset_0_0_0_1px_rgba(124,92,255,0.3)]"
+      >
         Why did the checkout build fail last night?
       </m.div>
 
@@ -423,9 +506,14 @@ export function AiChatMock({ className }: { className?: string }) {
         ))}
       </ul>
 
-      <m.div {...item(1.35)} className="rounded-lg rounded-tl-sm bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-fg-muted shadow-ring">
-        Two integration tests timed out calling the payments sandbox. Commit <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">a41f9c2</code> lowered{' '}
-        <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">PAYMENTS_TIMEOUT</code> from 8s to 2s. The sandbox answered in 3.1s.
+      <m.div
+        {...item(1.35)}
+        className="rounded-lg rounded-tl-sm bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-fg-muted shadow-ring"
+      >
+        Two integration tests timed out calling the payments sandbox. Commit{' '}
+        <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">a41f9c2</code> lowered{' '}
+        <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">PAYMENTS_TIMEOUT</code> from 8s to 2s. The
+        sandbox answered in 3.1s.
       </m.div>
 
       <m.div {...item(1.7)} className="flex flex-wrap gap-2">
@@ -434,7 +522,10 @@ export function AiChatMock({ className }: { className?: string }) {
           { icon: 'gauge' as const, label: 'Rerun with 8s' },
           { icon: 'chat' as const, label: 'Draft a note to #checkout' },
         ].map((a) => (
-          <span key={a.label} className="inline-flex h-8 items-center gap-2 rounded-md bg-white/[0.05] px-3 text-[13px] text-fg shadow-ring">
+          <span
+            key={a.label}
+            className="inline-flex h-8 items-center gap-2 rounded-md bg-white/[0.05] px-3 text-[13px] text-fg shadow-ring"
+          >
             <Icon name={a.icon} size={14} className="text-violet-300" />
             {a.label}
           </span>

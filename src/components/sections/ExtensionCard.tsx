@@ -32,7 +32,11 @@ export function ExtensionCard({ ext, compact, className }: { ext: Extension; com
           </h3>
           <p className="truncate font-mono text-[11px] text-fg-subtle">by {ext.author}</p>
         </div>
-        {!compact && <span className="shrink-0 rounded-full bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">{ext.category}</span>}
+        {!compact && (
+          <span className="shrink-0 rounded-full bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+            {ext.category}
+          </span>
+        )}
       </div>
       <div className="mt-4 flex-1">
         <p className={cn('text-sm leading-relaxed text-fg-muted', compact && 'line-clamp-2')}>{ext.description}</p>

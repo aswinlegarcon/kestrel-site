@@ -26,7 +26,10 @@ function Newsletter() {
       </label>
       <p className="mt-1 text-sm text-fg-subtle">One email a month: what shipped, and one shortcut worth learning.</p>
       {done ? (
-        <p role="status" className="mt-4 flex h-11 items-center gap-2 rounded-md bg-cyan-400/10 px-4 text-sm text-cyan-300 ring-1 ring-inset ring-cyan-400/25">
+        <p
+          role="status"
+          className="mt-4 flex h-11 items-center gap-2 rounded-md bg-cyan-400/10 px-4 text-sm text-cyan-300 ring-1 ring-inset ring-cyan-400/25"
+        >
           <Icon name="check" size={16} /> You are on the list. First issue lands next month.
         </p>
       ) : (
@@ -62,9 +65,7 @@ export function Footer() {
             <Link to="/" aria-label="Kestrel home" className="inline-block rounded-md">
               <Logo />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-subtle">
-              {SITE.tagline}. Hover, then dive.
-            </p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-subtle">{SITE.tagline}. Hover, then dive.</p>
             <ul className="mt-6 flex gap-2">
               {SOCIAL.map((s) => (
                 <li key={s.label}>
@@ -106,8 +107,8 @@ export function Footer() {
               &copy; {new Date().getFullYear()} Kestrel Labs. v{SITE.version}
             </p>
             <p className="mt-2">
-              Kestrel is a fictional product. This site is an original design study, and every company, person, quote and
-              number on it is invented.
+              Kestrel is a fictional product. This site is an original design study, and every company, person, quote and number on it is
+              invented.
             </p>
           </div>
         </div>

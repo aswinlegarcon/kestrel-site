@@ -17,12 +17,7 @@ type SectionProps = HTMLAttributes<HTMLElement> & { tight?: boolean };
 
 /** Vertical rhythm for a page band. */
 export function Section({ tight, className, ...rest }: SectionProps) {
-  return (
-    <section
-      className={cn('relative overflow-x-clip', tight ? 'py-14 md:py-20' : 'py-20 md:py-28 lg:py-36', className)}
-      {...rest}
-    />
-  );
+  return <section className={cn('relative overflow-x-clip', tight ? 'py-14 md:py-20' : 'py-20 md:py-28 lg:py-36', className)} {...rest} />;
 }
 
 type HeadingProps = {

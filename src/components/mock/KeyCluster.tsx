@@ -106,7 +106,9 @@ export function KeyCluster() {
                     className={cn(
                       'inline-flex h-6 min-w-6 items-center justify-center rounded-sm px-1.5 text-[11px] transition-colors',
                       /^[^\w\s]$/u.test(k) ? 'font-sans text-[13px]' : 'font-mono',
-                      i === active ? 'bg-violet-500/30 text-violet-200 ring-1 ring-inset ring-violet-400/50' : 'bg-white/[0.07] text-fg-muted',
+                      i === active
+                        ? 'bg-violet-500/30 text-violet-200 ring-1 ring-inset ring-violet-400/50'
+                        : 'bg-white/[0.07] text-fg-muted',
                     )}
                   >
                     {k}

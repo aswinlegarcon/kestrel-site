@@ -12,20 +12,60 @@ import { useOS, type OS } from '../lib/platform';
 import { SITE } from '../lib/site';
 import { useSeo } from '../lib/seo';
 
-type Build = { id: 'mac' | 'windows' | 'linux'; name: string; icon: IconName; requires: string; size: string; formats: string[]; hotkey: string[] };
+type Build = {
+  id: 'mac' | 'windows' | 'linux';
+  name: string;
+  icon: IconName;
+  requires: string;
+  size: string;
+  formats: string[];
+  hotkey: string[];
+};
 
 const BUILDS: Build[] = [
-  { id: 'mac', name: 'macOS', icon: 'laptop', requires: 'macOS 13 or later · Apple silicon and Intel', size: '38 MB', formats: ['.dmg', 'Universal'], hotkey: ['⌘', 'Space'] },
-  { id: 'windows', name: 'Windows', icon: 'window', requires: 'Windows 11, or Windows 10 22H2 · x64 and arm64', size: '41 MB', formats: ['.exe', '.msi'], hotkey: ['Alt', 'Space'] },
-  { id: 'linux', name: 'Linux', icon: 'terminal', requires: 'glibc 2.31 or later · X11 and Wayland · x64 and arm64', size: '36 MB', formats: ['.deb', '.rpm', 'AppImage'], hotkey: ['Super', 'Space'] },
+  {
+    id: 'mac',
+    name: 'macOS',
+    icon: 'laptop',
+    requires: 'macOS 13 or later · Apple silicon and Intel',
+    size: '38 MB',
+    formats: ['.dmg', 'Universal'],
+    hotkey: ['⌘', 'Space'],
+  },
+  {
+    id: 'windows',
+    name: 'Windows',
+    icon: 'window',
+    requires: 'Windows 11, or Windows 10 22H2 · x64 and arm64',
+    size: '41 MB',
+    formats: ['.exe', '.msi'],
+    hotkey: ['Alt', 'Space'],
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    icon: 'terminal',
+    requires: 'glibc 2.31 or later · X11 and Wayland · x64 and arm64',
+    size: '36 MB',
+    formats: ['.deb', '.rpm', 'AppImage'],
+    hotkey: ['Super', 'Space'],
+  },
 ];
 
 const INSTALL_CMD = 'curl -fsSL https://get.kestrel.example/install.sh | sh';
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: 'download', title: 'Install', text: 'Open the installer. There is no account to create and nothing to configure first.' },
-  { icon: 'keyboard', title: 'Press the dive key', text: 'Kestrel sets a global hotkey and walks you through the six shortcuts worth knowing.' },
-  { icon: 'grid', title: 'Add one extension', text: 'Pick the tool you use most. Its commands are in the bar before the page finishes loading.' },
+  {
+    icon: 'keyboard',
+    title: 'Press the dive key',
+    text: 'Kestrel sets a global hotkey and walks you through the six shortcuts worth knowing.',
+  },
+  {
+    icon: 'grid',
+    title: 'Add one extension',
+    text: 'Pick the tool you use most. Its commands are in the bar before the page finishes loading.',
+  },
 ];
 
 function osToBuild(os: OS): Build['id'] | null {
@@ -97,8 +137,8 @@ export default function Download() {
                 {clicked && (
                   <p className="mt-5 flex gap-3 rounded-md bg-amber/10 px-4 py-3 text-sm text-amber shadow-[inset_0_0_0_1px_rgba(255,184,77,0.25)]">
                     <Icon name="info" size={16} className="mt-0.5 shrink-0" />
-                    Kestrel is a fictional product made for a design study, so there is no installer behind this button. Thank you
-                    for clicking it, though.
+                    Kestrel is a fictional product made for a design study, so there is no installer behind this button. Thank you for
+                    clicking it, though.
                   </p>
                 )}
               </div>
@@ -141,7 +181,9 @@ export default function Download() {
                     }}
                     className={cn(
                       'flex items-center gap-3 rounded-lg px-4 py-3.5 text-left transition-colors duration-150',
-                      on ? 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(152,129,255,0.6)]' : 'bg-white/[0.04] shadow-ring hover:bg-white/[0.08]',
+                      on
+                        ? 'bg-violet-500/[0.14] shadow-[inset_0_0_0_1px_rgba(152,129,255,0.6)]'
+                        : 'bg-white/[0.04] shadow-ring hover:bg-white/[0.08]',
                     )}
                   >
                     <Icon name={b.icon} size={18} className={on ? 'text-violet-200' : 'text-fg-subtle'} />
@@ -159,15 +201,21 @@ export default function Download() {
         <Container size="narrow">
           <Reveal>
             <h2 className="text-center text-h3">Prefer the terminal?</h2>
-            <p className="mt-2 text-center text-sm text-fg-muted">One line installs Kestrel and keeps it updated with your package manager.</p>
+            <p className="mt-2 text-center text-sm text-fg-muted">
+              One line installs Kestrel and keeps it updated with your package manager.
+            </p>
             <div className="mt-6 flex items-center gap-3 rounded-xl bg-ink-950/80 p-2 pl-5 shadow-card">
               <span className="font-mono text-sm text-cyan-300">$</span>
-              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2 font-mono text-[13px] text-fg-muted">{INSTALL_CMD}</code>
+              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2 font-mono text-[13px] text-fg-muted">
+                {INSTALL_CMD}
+              </code>
               <Button variant="secondary" size="sm" icon={copied ? 'check' : 'copy'} onClick={copy} aria-label="Copy install command">
                 {copied ? 'Copied' : 'Copy'}
               </Button>
             </div>
-            <p className="mt-3 text-center font-mono text-[11px] text-fg-subtle">The address above uses a reserved example domain and does not resolve.</p>
+            <p className="mt-3 text-center font-mono text-[11px] text-fg-subtle">
+              The address above uses a reserved example domain and does not resolve.
+            </p>
           </Reveal>
         </Container>
       </Section>

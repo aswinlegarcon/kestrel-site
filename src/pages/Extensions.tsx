@@ -20,7 +20,8 @@ const FLOATERS = ['branch-hopper', 'hue-forge', 'focus-flight', 'json-lens', 'co
 export default function Extensions() {
   useSeo({
     title: 'Extensions: the Aviary',
-    description: 'Browse 1,900 community extensions for Kestrel: Git, containers, JSON, colours, clipboard tools and more. Install one and its commands appear in the bar.',
+    description:
+      'Browse 1,900 community extensions for Kestrel: Git, containers, JSON, colours, clipboard tools and more. Install one and its commands appear in the bar.',
     path: '/extensions',
   });
 
@@ -73,7 +74,11 @@ export default function Extensions() {
               {floaters.map((e, i) => (
                 <span
                   key={e.id}
-                  className={cn('animate-float', (i === 0 || i === 7) && 'hidden opacity-40 sm:block', (i === 1 || i === 6) && 'opacity-70')}
+                  className={cn(
+                    'animate-float',
+                    (i === 0 || i === 7) && 'hidden opacity-40 sm:block',
+                    (i === 1 || i === 6) && 'opacity-70',
+                  )}
                   style={{ animationDelay: `${-i * 0.9}s`, animationDuration: '6s' }}
                 >
                   <ExtensionGlyph ext={e} size={i === 3 || i === 4 ? 56 : 46} />
@@ -85,8 +90,8 @@ export default function Extensions() {
               An extension for <GradientText>everything you touch.</GradientText>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lead text-fg-muted">
-              Built by the community, reviewed by us, installed in one keystroke. Every extension is open source and runs in a
-              sandbox with only the permissions it asks for.
+              Built by the community, reviewed by us, installed in one keystroke. Every extension is open source and runs in a sandbox with
+              only the permissions it asks for.
             </p>
           </Reveal>
 
@@ -117,7 +122,11 @@ export default function Extensions() {
       <Section tight className="!pt-6">
         <Container>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div role="group" aria-label="Filter by category" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+            <div
+              role="group"
+              aria-label="Filter by category"
+              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0"
+            >
               {(['All', ...CATEGORIES] as Filter[]).map((c) => {
                 const on = c === filter;
                 return (
@@ -205,8 +214,8 @@ export default function Extensions() {
                   If it has an API, it can <GradientText>live in the bar.</GradientText>
                 </h2>
                 <p className="mt-5 max-w-md text-lead text-fg-muted">
-                  Extensions are TypeScript and a handful of UI primitives. Scaffold one, press save, and it reloads in the bar
-                  while you type.
+                  Extensions are TypeScript and a handful of UI primitives. Scaffold one, press save, and it reloads in the bar while you
+                  type.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button to="/docs" arrow>
@@ -221,13 +230,15 @@ export default function Extensions() {
                 <span className="text-violet-300">import</span> {'{ List, run }'} <span className="text-violet-300">from</span>{' '}
                 <span className="text-amber">"@kestrel/api"</span>;{'\n\n'}
                 <span className="text-violet-300">export default function</span> <span className="text-cyan-300">Ports</span>() {'{'}
-                {'\n'}  <span className="text-violet-300">const</span> ports = <span className="text-cyan-300">usePorts</span>();{'\n'}  <span className="text-violet-300">return</span> ({'\n'}    &lt;<span className="text-cyan-300">List</span> filter=<span className="text-amber">"fuzzy"</span>&gt;
-                {'\n'}      {'{'}ports.map((p) =&gt; ({'\n'}        &lt;<span className="text-cyan-300">List.Item</span>
-                {'\n'}          title={'{`:${p.port}`}'}
-                {'\n'}          subtitle={'{p.process}'}
-                {'\n'}          onRun={'{() => run("kill", p.pid)}'}
-                {'\n'}        /&gt;{'\n'}      )){'}'}
-                {'\n'}    &lt;/<span className="text-cyan-300">List</span>&gt;{'\n'}  );{'\n'}
+                {'\n'} <span className="text-violet-300">const</span> ports = <span className="text-cyan-300">usePorts</span>();{'\n'}{' '}
+                <span className="text-violet-300">return</span> ({'\n'} &lt;<span className="text-cyan-300">List</span> filter=
+                <span className="text-amber">"fuzzy"</span>&gt;
+                {'\n'} {'{'}ports.map((p) =&gt; ({'\n'} &lt;<span className="text-cyan-300">List.Item</span>
+                {'\n'} title={'{`:${p.port}`}'}
+                {'\n'} subtitle={'{p.process}'}
+                {'\n'} onRun={'{() => run("kill", p.pid)}'}
+                {'\n'} /&gt;{'\n'} )){'}'}
+                {'\n'} &lt;/<span className="text-cyan-300">List</span>&gt;{'\n'} );{'\n'}
                 {'}'}
               </pre>
             </Card>

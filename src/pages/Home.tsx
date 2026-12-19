@@ -45,7 +45,9 @@ function Hero() {
             to="/changelog"
             className="group inline-flex items-center gap-2.5 rounded-full bg-white/[0.05] py-1 pl-1 pr-3.5 text-[13px] text-fg-muted shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur transition-colors hover:bg-white/[0.09] hover:text-fg"
           >
-            <span className="rounded-full bg-violet-500/25 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-violet-200">3.2</span>
+            <span className="rounded-full bg-violet-500/25 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-violet-200">
+              3.2
+            </span>
             Kestrel AI can now run commands for you
             <Icon name="arrowRight" size={13} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -58,8 +60,8 @@ function Hero() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="mx-auto mt-6 max-w-[620px] text-lead text-fg-muted">
-            Kestrel is a keyboard-driven command launcher for developers. Open apps, run scripts, search your clipboard and
-            drive your tools from one bar that answers in under 30 milliseconds.
+            Kestrel is a keyboard-driven command launcher for developers. Open apps, run scripts, search your clipboard and drive your tools
+            from one bar that answers in under 30 milliseconds.
           </p>
         </Reveal>
         <Reveal delay={0.18} className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -95,16 +97,52 @@ function Hero() {
 /* ------------------------------------------------------------------ */
 
 const WORDMARKS: { name: string; mark: ReactNode; cls: string }[] = [
-  { name: 'Halcyon', mark: <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2.4" />, cls: 'font-semibold tracking-tight' },
-  { name: 'BRIGHTLOOP', mark: <path d="M2 8a6 6 0 1 1 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />, cls: 'text-[15px] font-bold tracking-[0.14em]' },
+  {
+    name: 'Halcyon',
+    mark: <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2.4" />,
+    cls: 'font-semibold tracking-tight',
+  },
+  {
+    name: 'BRIGHTLOOP',
+    mark: <path d="M2 8a6 6 0 1 1 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+    cls: 'text-[15px] font-bold tracking-[0.14em]',
+  },
   { name: 'tesselate', mark: <path d="M2 2h5v5H2zM9 9h5v5H9z" fill="currentColor" />, cls: 'font-medium lowercase tracking-tight' },
-  { name: 'Monoforge', mark: <path d="M2 14 8 2l6 12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />, cls: 'font-mono text-[15px] font-medium' },
-  { name: 'Quillstack', mark: <path d="M2 4h12M2 8h8M2 12h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />, cls: 'font-semibold italic' },
-  { name: 'ARCWELL', mark: <path d="M2 13A6 6 0 0 1 14 13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />, cls: 'text-[15px] font-light tracking-[0.22em]' },
-  { name: 'driftline', mark: <path d="M1 10c3-6 5 4 7-2s4 2 7-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />, cls: 'font-bold lowercase tracking-tight' },
-  { name: 'Emberly', mark: <path d="M8 1.500c3 3.500 4.500 5.800 4.500 8a4.500 4.500 0 0 1-9 0c0-2.200 1.500-4.500 4.500-8Z" fill="currentColor" />, cls: 'font-semibold' },
-  { name: 'Corvid Labs', mark: <path d="M2 2h12v12H2z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />, cls: 'font-medium tracking-tight' },
-  { name: 'NIMBUS YARD', mark: <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />, cls: 'text-sm font-semibold tracking-[0.18em]' },
+  {
+    name: 'Monoforge',
+    mark: <path d="M2 14 8 2l6 12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />,
+    cls: 'font-mono text-[15px] font-medium',
+  },
+  {
+    name: 'Quillstack',
+    mark: <path d="M2 4h12M2 8h8M2 12h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
+    cls: 'font-semibold italic',
+  },
+  {
+    name: 'ARCWELL',
+    mark: <path d="M2 13A6 6 0 0 1 14 13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+    cls: 'text-[15px] font-light tracking-[0.22em]',
+  },
+  {
+    name: 'driftline',
+    mark: <path d="M1 10c3-6 5 4 7-2s4 2 7-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
+    cls: 'font-bold lowercase tracking-tight',
+  },
+  {
+    name: 'Emberly',
+    mark: <path d="M8 1.500c3 3.500 4.500 5.800 4.500 8a4.500 4.500 0 0 1-9 0c0-2.200 1.500-4.500 4.500-8Z" fill="currentColor" />,
+    cls: 'font-semibold',
+  },
+  {
+    name: 'Corvid Labs',
+    mark: <path d="M2 2h12v12H2z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />,
+    cls: 'font-medium tracking-tight',
+  },
+  {
+    name: 'NIMBUS YARD',
+    mark: <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+    cls: 'text-sm font-semibold tracking-[0.18em]',
+  },
 ];
 
 const STATS = [
@@ -122,7 +160,10 @@ function SocialProof() {
       </Container>
       <Marquee duration={46} className="mt-8">
         {WORDMARKS.map((w) => (
-          <span key={w.name} className={cn('mx-8 inline-flex items-center gap-2.5 text-lg text-fg-subtle transition-colors hover:text-fg', w.cls)}>
+          <span
+            key={w.name}
+            className={cn('mx-8 inline-flex items-center gap-2.5 text-lg text-fg-subtle transition-colors hover:text-fg', w.cls)}
+          >
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               {w.mark}
             </svg>
@@ -219,7 +260,9 @@ function Automate() {
             <Card className="h-full" innerClassName="flex h-full flex-col p-6 md:p-8">
               <Icon name="link" size={22} className="text-violet-300" />
               <h3 className="mt-4 text-h3">Quicklinks with arguments</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">A URL with blanks. Type the keyword, fill the blank, land on the page.</p>
+              <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+                A URL with blanks. Type the keyword, fill the blank, land on the page.
+              </p>
               <ul className="mt-6 space-y-2">
                 {QUICKLINKS.map((q) => (
                   <li key={q.key} className="flex items-center gap-3 rounded-md bg-ink-950/60 px-3 py-2.5 shadow-ring">
@@ -247,8 +290,7 @@ function Automate() {
                 <Icon name="terminal" size={22} className="text-cyan-300" />
                 <h3 className="mt-4 text-h3">Any script is a command</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                  Add four comment lines to a script in any language and it shows up in the bar, with arguments, an icon and its
-                  own hotkey.
+                  Add four comment lines to a script in any language and it shows up in the bar, with arguments, an icon and its own hotkey.
                 </p>
                 <TextLink to="/docs" className="mt-6">
                   Read the script reference
@@ -258,11 +300,11 @@ function Automate() {
                 <span className="text-fg-faint">#!/usr/bin/env bash</span>
                 {'\n'}
                 <span className="text-fg-faint"># </span>
-                <span className="text-violet-300">@kestrel.title</span>  Flush DNS cache{'\n'}
+                <span className="text-violet-300">@kestrel.title</span> Flush DNS cache{'\n'}
                 <span className="text-fg-faint"># </span>
-                <span className="text-violet-300">@kestrel.icon</span>   bolt{'\n'}
+                <span className="text-violet-300">@kestrel.icon</span> bolt{'\n'}
                 <span className="text-fg-faint"># </span>
-                <span className="text-violet-300">@kestrel.mode</span>   silent{'\n'}
+                <span className="text-violet-300">@kestrel.mode</span> silent{'\n'}
                 <span className="text-fg-faint"># </span>
                 <span className="text-violet-300">@kestrel.hotkey</span> ctrl+alt+d{'\n'}
                 {'\n'}
@@ -309,7 +351,13 @@ function ExtensionsShowcase() {
             />
           </Reveal>
           <Reveal delay={0.1}>
-            <Tabs label="Extension categories" className="lg:shrink-0 lg:flex-nowrap" value={tab} onChange={setTab} items={EXT_TABS.map((t) => ({ id: t, label: t }))} />
+            <Tabs
+              label="Extension categories"
+              className="lg:shrink-0 lg:flex-nowrap"
+              value={tab}
+              onChange={setTab}
+              items={EXT_TABS.map((t) => ({ id: t, label: t }))}
+            />
           </Reveal>
         </div>
 
@@ -402,7 +450,8 @@ const QUOTES: { quote: string; name: string; role: string; tint: string }[] = [
     tint: 'from-violet-400 to-violet-700',
   },
   {
-    quote: 'Our onboarding doc was forty steps. Now it is "install Kestrel, join the Flock". New hires run their first deploy before lunch.',
+    quote:
+      'Our onboarding doc was forty steps. Now it is "install Kestrel, join the Flock". New hires run their first deploy before lunch.',
     name: 'Tomasz Reyes',
     role: 'Engineering manager, Brightloop',
     tint: 'from-cyan-300 to-cyan-600',
@@ -454,8 +503,17 @@ function Testimonials() {
                 <figure>
                   <blockquote className="text-[17px] leading-relaxed text-fg">“{q.quote}”</blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
-                    <span aria-hidden className={cn('grid size-9 place-items-center rounded-full bg-gradient-to-br text-xs font-semibold text-ink-950', q.tint)}>
-                      {q.name.split(' ').map((n) => n[0]).join('')}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        'grid size-9 place-items-center rounded-full bg-gradient-to-br text-xs font-semibold text-ink-950',
+                        q.tint,
+                      )}
+                    >
+                      {q.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
                     </span>
                     <span>
                       <span className="block text-sm font-medium text-fg">{q.name}</span>
@@ -500,9 +558,21 @@ export default function Home() {
         }
         body="Kestrel ranks every app, file, command and link on your machine by how you actually use them, and it learns which three letters mean what to you."
         points={[
-          { icon: 'gauge', title: 'A 30 ms budget, enforced', text: 'Indexing, ranking and painting each have a time limit. A release that breaks it does not ship.' },
-          { icon: 'star', title: 'Frecency that learns', text: 'What you pick for a query moves up for that query. Your "gco" is not everyone else\'s.' },
-          { icon: 'lock', title: 'Local by default', text: 'The index lives on your disk. What you type into the bar is never sent anywhere.' },
+          {
+            icon: 'gauge',
+            title: 'A 30 ms budget, enforced',
+            text: 'Indexing, ranking and painting each have a time limit. A release that breaks it does not ship.',
+          },
+          {
+            icon: 'star',
+            title: 'Frecency that learns',
+            text: 'What you pick for a query moves up for that query. Your "gco" is not everyone else\'s.',
+          },
+          {
+            icon: 'lock',
+            title: 'Local by default',
+            text: 'The index lives on your disk. What you type into the bar is never sent anywhere.',
+          },
         ]}
         mock={<RankMock />}
       />
@@ -519,9 +589,21 @@ export default function Home() {
         }
         body="Text, code, colours, links and images, kept in order and searchable by content. Copy five things, then paste them in any order."
         points={[
-          { icon: 'filter', title: 'Search by what it was', text: 'Filter by type, by the app it came from, or by a word you remember being in it.' },
-          { icon: 'shield', title: 'Secrets stay secret', text: 'Anything from a password field is masked, expires in 90 seconds and never syncs.' },
-          { icon: 'layers', title: 'Paste stacks', text: 'Queue several clips and paste them one after another without going back and forth.' },
+          {
+            icon: 'filter',
+            title: 'Search by what it was',
+            text: 'Filter by type, by the app it came from, or by a word you remember being in it.',
+          },
+          {
+            icon: 'shield',
+            title: 'Secrets stay secret',
+            text: 'Anything from a password field is masked, expires in 90 seconds and never syncs.',
+          },
+          {
+            icon: 'layers',
+            title: 'Paste stacks',
+            text: 'Queue several clips and paste them one after another without going back and forth.',
+          },
         ]}
         mock={<ClipboardMock />}
       />

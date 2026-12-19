@@ -61,7 +61,10 @@ export default function BlogPost() {
         <Aurora className="h-[520px]" />
         <Container size="narrow">
           <Reveal>
-            <Link to="/blog" className="group inline-flex items-center gap-2 rounded-sm text-sm text-fg-subtle transition-colors hover:text-fg">
+            <Link
+              to="/blog"
+              className="group inline-flex items-center gap-2 rounded-sm text-sm text-fg-subtle transition-colors hover:text-fg"
+            >
               <Icon name="arrowRight" size={14} className="rotate-180 transition-transform group-hover:-translate-x-0.5" />
               All posts
             </Link>

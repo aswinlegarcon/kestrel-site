@@ -63,14 +63,54 @@ $ kestrel publish --flock halcyon
 };
 
 const TOPICS: { icon: IconName; title: string; text: string; items: string[] }[] = [
-  { icon: 'bolt', title: 'Getting started', text: 'From zero to a command in the bar.', items: ['Install the tools', 'Your first command', 'Debugging and hot reload'] },
-  { icon: 'terminal', title: 'Commands', text: 'The unit everything is built from.', items: ['Modes: view, silent, paste', 'Typed arguments', 'Hotkeys and aliases'] },
-  { icon: 'layers', title: 'Interface primitives', text: 'Four components cover nearly every case.', items: ['List and Grid', 'Detail', 'Form'] },
-  { icon: 'database', title: 'Data and storage', text: 'Fetch, cache and remember.', items: ['useFetch and caching', 'Local storage', 'Preferences and secrets'] },
-  { icon: 'sparkles', title: 'AI tools', text: 'Let Kestrel AI use your commands.', items: ['Describe a tool', 'Confirmation rules', 'Testing tool calls'] },
-  { icon: 'code', title: 'Script commands', text: 'Any language, four comment lines.', items: ['The header format', 'Output modes', 'Passing arguments'] },
-  { icon: 'shield', title: 'Permissions', text: 'Ask for exactly what you need.', items: ['The permission list', 'Sandbox limits', 'Review checklist'] },
-  { icon: 'box', title: 'Publishing', text: 'To the Aviary or to your Flock.', items: ['Signing releases', 'The review process', 'Private registries'] },
+  {
+    icon: 'bolt',
+    title: 'Getting started',
+    text: 'From zero to a command in the bar.',
+    items: ['Install the tools', 'Your first command', 'Debugging and hot reload'],
+  },
+  {
+    icon: 'terminal',
+    title: 'Commands',
+    text: 'The unit everything is built from.',
+    items: ['Modes: view, silent, paste', 'Typed arguments', 'Hotkeys and aliases'],
+  },
+  {
+    icon: 'layers',
+    title: 'Interface primitives',
+    text: 'Four components cover nearly every case.',
+    items: ['List and Grid', 'Detail', 'Form'],
+  },
+  {
+    icon: 'database',
+    title: 'Data and storage',
+    text: 'Fetch, cache and remember.',
+    items: ['useFetch and caching', 'Local storage', 'Preferences and secrets'],
+  },
+  {
+    icon: 'sparkles',
+    title: 'AI tools',
+    text: 'Let Kestrel AI use your commands.',
+    items: ['Describe a tool', 'Confirmation rules', 'Testing tool calls'],
+  },
+  {
+    icon: 'code',
+    title: 'Script commands',
+    text: 'Any language, four comment lines.',
+    items: ['The header format', 'Output modes', 'Passing arguments'],
+  },
+  {
+    icon: 'shield',
+    title: 'Permissions',
+    text: 'Ask for exactly what you need.',
+    items: ['The permission list', 'Sandbox limits', 'Review checklist'],
+  },
+  {
+    icon: 'box',
+    title: 'Publishing',
+    text: 'To the Aviary or to your Flock.',
+    items: ['Signing releases', 'The review process', 'Private registries'],
+  },
 ];
 
 const API: { name: string; kind: string; text: string }[] = [
@@ -89,7 +129,8 @@ const API: { name: string; kind: string; text: string }[] = [
 export default function Docs() {
   useSeo({
     title: 'Documentation',
-    description: 'Build extensions and script commands for Kestrel. Quick start, interface primitives, the API reference and how to publish to the Aviary.',
+    description:
+      'Build extensions and script commands for Kestrel. Quick start, interface primitives, the API reference and how to publish to the Aviary.',
     path: '/docs',
   });
   const [step, setStep] = useState<Step>('scaffold');
@@ -110,8 +151,8 @@ export default function Docs() {
               Build for <GradientText>the bar.</GradientText>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lead text-fg-muted">
-              Extensions are TypeScript and four interface primitives. If you can write a function that returns a list, you can
-              ship something people use every day.
+              Extensions are TypeScript and four interface primitives. If you can write a function that returns a list, you can ship
+              something people use every day.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button to="/docs#quickstart" size="lg" icon="bolt">
@@ -145,7 +186,9 @@ export default function Docs() {
                     aria-pressed={step === id}
                     className={`flex w-full gap-4 rounded-lg px-4 py-4 text-left transition-colors duration-200 ${step === id ? 'bg-white/[0.06] shadow-ring' : 'hover:bg-white/[0.03]'}`}
                   >
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-xs ${step === id ? 'bg-violet-500/30 text-violet-100 ring-1 ring-inset ring-violet-400/50' : 'bg-white/[0.06] text-fg-subtle'}`}>
+                    <span
+                      className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-xs ${step === id ? 'bg-violet-500/30 text-violet-100 ring-1 ring-inset ring-violet-400/50' : 'bg-white/[0.06] text-fg-subtle'}`}
+                    >
                       {i + 1}
                     </span>
                     <span>
@@ -268,12 +311,15 @@ export default function Docs() {
       <Section tight className="!pt-0">
         <Container>
           <Reveal>
-            <Card gradientBorder innerClassName="flex flex-col items-start gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-10">
+            <Card
+              gradientBorder
+              innerClassName="flex flex-col items-start gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-10"
+            >
               <div>
                 <h2 className="text-h3">Stuck? Ask in the workshop.</h2>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-fg-muted">
-                  4,200 extension authors hang out in the community chat. The team answers there every weekday, and so do the
-                  people who hit your problem last month.
+                  4,200 extension authors hang out in the community chat. The team answers there every weekday, and so do the people who hit
+                  your problem last month.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">

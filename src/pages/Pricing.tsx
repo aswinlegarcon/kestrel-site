@@ -27,7 +27,12 @@ const ENTERPRISE = [
 function CellValue({ value, featured }: { value: Cell; featured?: boolean }) {
   if (value === true)
     return (
-      <span className={cn('mx-auto grid size-5 place-items-center rounded-full', featured ? 'bg-violet-500/30 text-violet-200' : 'bg-white/[0.08] text-fg')}>
+      <span
+        className={cn(
+          'mx-auto grid size-5 place-items-center rounded-full',
+          featured ? 'bg-violet-500/30 text-violet-200' : 'bg-white/[0.08] text-fg',
+        )}
+      >
         <Icon name="check" size={12} strokeWidth={2.6} />
         <span className="sr-only">Included</span>
       </span>
@@ -45,7 +50,8 @@ function CellValue({ value, featured }: { value: Cell; featured?: boolean }) {
 export default function Pricing() {
   useSeo({
     title: 'Pricing',
-    description: 'Kestrel is free for personal use, forever. Pro adds AI, sync and an unlimited clipboard for $8 a month. Team adds shared commands, SSO and admin controls.',
+    description:
+      'Kestrel is free for personal use, forever. Pro adds AI, sync and an unlimited clipboard for $8 a month. Team adds shared commands, SSO and admin controls.',
     path: '/pricing',
   });
   const [billing, setBilling] = useState<Billing>('yearly');
@@ -73,7 +79,9 @@ export default function Pricing() {
               label: (
                 <>
                   Yearly
-                  <span className="rounded-full bg-cyan-400/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300 ring-1 ring-inset ring-cyan-400/30">-20%</span>
+                  <span className="rounded-full bg-cyan-400/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300 ring-1 ring-inset ring-cyan-400/30">
+                    -20%
+                  </span>
                 </>
               ),
             },
@@ -96,7 +104,9 @@ export default function Pricing() {
               <div>
                 <p className="eyebrow mb-3 text-cyan-300">Enterprise</p>
                 <h2 className="text-h3">For organisations with their own rules</h2>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted">Everything in Team, deployed the way your security team wants it.</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+                  Everything in Team, deployed the way your security team wants it.
+                </p>
               </div>
               <ul className="grid gap-x-8 gap-y-2.5 text-sm text-fg-muted sm:grid-cols-2">
                 {ENTERPRISE.map((e) => (
@@ -125,11 +135,21 @@ export default function Pricing() {
                 <caption className="sr-only">Feature comparison across the Free, Pro and Team plans</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="w-[40%] pb-5 text-left font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-fg-subtle">
+                    <th
+                      scope="col"
+                      className="w-[40%] pb-5 text-left font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-fg-subtle"
+                    >
                       Feature
                     </th>
                     {PLANS.map((p) => (
-                      <th key={p.id} scope="col" className={cn('w-[20%] rounded-t-xl px-3 pb-5 pt-5 text-center', p.featured && 'bg-violet-500/[0.07] shadow-[inset_0_1px_0_rgba(152,129,255,0.5)]')}>
+                      <th
+                        key={p.id}
+                        scope="col"
+                        className={cn(
+                          'w-[20%] rounded-t-xl px-3 pb-5 pt-5 text-center',
+                          p.featured && 'bg-violet-500/[0.07] shadow-[inset_0_1px_0_rgba(152,129,255,0.5)]',
+                        )}
+                      >
                         <span className="block text-base font-semibold text-fg">{p.name}</span>
                         <span className="mt-1 block font-mono text-xs font-normal text-fg-subtle">
                           ${yearly ? p.yearly : p.monthly}
@@ -149,11 +169,20 @@ export default function Pricing() {
                       </tr>
                       {group.rows.map((row) => (
                         <tr key={row.label} className="group transition-colors hover:bg-white/[0.025]">
-                          <th scope="row" className="border-t border-white/[0.06] py-3.5 pr-4 text-left font-normal text-fg-muted group-hover:text-fg">
+                          <th
+                            scope="row"
+                            className="border-t border-white/[0.06] py-3.5 pr-4 text-left font-normal text-fg-muted group-hover:text-fg"
+                          >
                             {row.label}
                           </th>
                           {row.values.map((v, i) => (
-                            <td key={i} className={cn('border-t border-white/[0.06] px-3 py-3.5 text-center', PLANS[i].featured && 'bg-violet-500/[0.07]')}>
+                            <td
+                              key={i}
+                              className={cn(
+                                'border-t border-white/[0.06] px-3 py-3.5 text-center',
+                                PLANS[i].featured && 'bg-violet-500/[0.07]',
+                              )}
+                            >
                               <CellValue value={v} featured={PLANS[i].featured} />
                             </td>
                           ))}
@@ -164,7 +193,13 @@ export default function Pricing() {
                   <tr>
                     <td className="border-t border-white/[0.12] pt-6" />
                     {PLANS.map((p) => (
-                      <td key={p.id} className={cn('rounded-b-xl border-t border-white/[0.12] px-3 pb-6 pt-6 text-center', p.featured && 'bg-violet-500/[0.07]')}>
+                      <td
+                        key={p.id}
+                        className={cn(
+                          'rounded-b-xl border-t border-white/[0.12] px-3 pb-6 pt-6 text-center',
+                          p.featured && 'bg-violet-500/[0.07]',
+                        )}
+                      >
                         <Button to={p.cta.to} size="sm" variant={p.featured ? 'primary' : 'secondary'}>
                           {p.id === 'free' ? 'Download' : `Choose ${p.name}`}
                         </Button>

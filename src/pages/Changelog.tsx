@@ -50,7 +50,10 @@ function ReleaseEntry({ r }: { r: Release }) {
         </p>
         <p className="mt-2 flex flex-wrap gap-1.5">
           {r.platforms.map((p) => (
-            <span key={p} className="rounded-sm bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+            <span
+              key={p}
+              className="rounded-sm bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle"
+            >
               {p}
             </span>
           ))}
@@ -59,9 +62,16 @@ function ReleaseEntry({ r }: { r: Release }) {
 
       <div className="min-w-0">
         {r.banner ? (
-          <div className="relative overflow-hidden rounded-xl p-7 shadow-card md:p-10" style={{ backgroundImage: `linear-gradient(125deg, ${r.banner[0]}33, ${r.banner[1]}22 60%, transparent)` }}>
+          <div
+            className="relative overflow-hidden rounded-xl p-7 shadow-card md:p-10"
+            style={{ backgroundImage: `linear-gradient(125deg, ${r.banner[0]}33, ${r.banner[1]}22 60%, transparent)` }}
+          >
             <div aria-hidden className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(120deg,#000,transparent_70%)]" />
-            <div aria-hidden className="absolute -right-10 -top-16 size-56 rounded-full blur-[70px]" style={{ background: r.banner[1], opacity: 0.35 }} />
+            <div
+              aria-hidden
+              className="absolute -right-10 -top-16 size-56 rounded-full blur-[70px]"
+              style={{ background: r.banner[1], opacity: 0.35 }}
+            />
             <p className="relative font-mono text-xs text-fg-muted">Kestrel {r.version}</p>
             <h2 className="relative mt-3 max-w-xl text-h2">{r.title}</h2>
           </div>
@@ -93,8 +103,8 @@ export default function Changelog() {
             <p className="eyebrow mb-5">Changelog</p>
             <h1 className="text-h1">What shipped, and when</h1>
             <p className="mt-5 max-w-xl text-lead text-fg-muted">
-              A release roughly every two weeks. Updates install themselves in the background and take effect the next time you
-              open the bar.
+              A release roughly every two weeks. Updates install themselves in the background and take effect the next time you open the
+              bar.
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Template for public/og.png (1200x630). Rendered once with a headless browser; see DECISIONS.md. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Inter; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+      @font-face { font-family: Mono; src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; }
+      * { box-sizing: border-box; margin: 0; }
+      body { width: 1200px; height: 630px; background: #0b0b10; color: #f4f3fa; font-family: Inter, sans-serif; position: relative; overflow: hidden; }
+      .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 30% 40%, #000 25%, transparent 80%); }
+      .a { position: absolute; left: -160px; top: -220px; width: 820px; height: 560px; border-radius: 50%; background: rgba(124,92,255,.42); filter: blur(120px); }
+      .b { position: absolute; right: -140px; bottom: -220px; width: 640px; height: 460px; border-radius: 50%; background: rgba(46,230,214,.26); filter: blur(120px); }
+      .wrap { position: absolute; inset: 0; padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+      h1 { font-size: 104px; line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
+      .g { background: linear-gradient(100deg, #c9bcff 0%, #9881ff 35%, #2ee6d6 100%); -webkit-background-clip: text; color: transparent; }
+      p { margin-top: 26px; font-size: 30px; color: #a9a7bd; max-width: 760px; line-height: 1.35; }
+      .foot { display: flex; align-items: center; justify-content: space-between; font-family: Mono, monospace; font-size: 22px; color: #8785a0; }
+      .keys { display: flex; gap: 14px; align-items: center; }
+      .key { height: 78px; min-width: 78px; padding: 0 24px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(#262635, #1b1b26); color: #fff; font-family: Inter; font-size: 30px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(124,92,255,.7), 0 4px 0 #050508, 0 0 44px -2px rgba(124,92,255,.85); }
+      .key.c { font-family: Mono; font-size: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(46,230,214,.6), 0 4px 0 #050508, 0 0 44px -2px rgba(46,230,214,.7); }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div><div class="a"></div><div class="b"></div>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="56" height="56" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#2EE6D6"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 8.5v15"/><path d="M11.5 18c5-1 9.2-4.6 10.5-9.5"/><path d="M15.8 15.6 22 23.5"/></g></svg>
+        Kestrel
+      </div>
+      <div>
+        <h1>Think it. Type it. <span class="g">Done.</span></h1>
+        <p>The keyboard-driven command launcher for developers.</p>
+      </div>
+      <div class="foot">
+        <span>macOS · Windows · Linux</span>
+        <span class="keys"><span class="key">⌘</span><span class="key c">space</span></span>
+      </div>
+    </div>
+  </body>
+</html>

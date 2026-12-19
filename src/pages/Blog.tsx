@@ -22,9 +22,15 @@ export function Avatars({ authors, size = 28 }: { authors: Author[]; size?: numb
           key={a.name}
           title={a.name}
           style={{ width: size, height: size }}
-          className={cn('grid place-items-center rounded-full bg-gradient-to-br text-[10px] font-semibold text-ink-950 ring-2 ring-ink-800', a.tint)}
+          className={cn(
+            'grid place-items-center rounded-full bg-gradient-to-br text-[10px] font-semibold text-ink-950 ring-2 ring-ink-800',
+            a.tint,
+          )}
         >
-          {a.name.split(' ').map((n) => n[0]).join('')}
+          {a.name
+            .split(' ')
+            .map((n) => n[0])
+            .join('')}
         </span>
       ))}
     </span>
@@ -36,14 +42,21 @@ export function Cover({ post, className }: { post: Pick<Post, 'cover' | 'categor
   const [a, b] = post.cover;
   return (
     <div aria-hidden className={cn('relative overflow-hidden bg-ink-850', className)}>
-      <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(120% 90% at 15% 10%, ${a}66, transparent 60%), radial-gradient(90% 80% at 90% 95%, ${b}55, transparent 60%)` }} />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `radial-gradient(120% 90% at 15% 10%, ${a}66, transparent 60%), radial-gradient(90% 80% at 90% 95%, ${b}55, transparent 60%)`,
+        }}
+      />
       <div className="bg-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
       <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
         {['⌘', '↵'].map((k, i) => (
           <span
             key={k}
             className="grid size-14 place-items-center rounded-lg bg-gradient-to-b from-ink-600 to-ink-700 font-sans text-2xl text-white md:size-16"
-            style={{ boxShadow: `inset 0 1px 0 rgba(255,255,255,0.2), 0 0 0 1px ${i ? b : a}aa, 0 3px 0 #050508, 0 0 40px -4px ${i ? b : a}` }}
+            style={{
+              boxShadow: `inset 0 1px 0 rgba(255,255,255,0.2), 0 0 0 1px ${i ? b : a}aa, 0 3px 0 #050508, 0 0 40px -4px ${i ? b : a}`,
+            }}
           >
             {k}
           </span>
@@ -82,7 +95,8 @@ function PostCard({ post }: { post: Post }) {
 export default function Blog() {
   useSeo({
     title: 'Blog',
-    description: 'Engineering notes, product news and design write-ups from the team building Kestrel, the keyboard-driven command launcher.',
+    description:
+      'Engineering notes, product news and design write-ups from the team building Kestrel, the keyboard-driven command launcher.',
     path: '/blog',
   });
   const [filter, setFilter] = useState<Filter>('All');
@@ -96,7 +110,9 @@ export default function Blog() {
         <Reveal>
           <p className="eyebrow mb-5">Blog</p>
           <h1 className="text-h1">Notes from the roost</h1>
-          <p className="mt-5 max-w-xl text-lead text-fg-muted">How we build Kestrel, what we shipped, and the occasional strong opinion about keyboards.</p>
+          <p className="mt-5 max-w-xl text-lead text-fg-muted">
+            How we build Kestrel, what we shipped, and the occasional strong opinion about keyboards.
+          </p>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12">

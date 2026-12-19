@@ -52,7 +52,8 @@ const PRINCIPLES = [
 export default function Manifesto() {
   useSeo({
     title: 'Manifesto',
-    description: 'Why we build Kestrel: the distance between a thought and the action should be one keystroke. Six principles we hold ourselves to.',
+    description:
+      'Why we build Kestrel: the distance between a thought and the action should be one keystroke. Six principles we hold ourselves to.',
     path: '/manifesto',
   });
 

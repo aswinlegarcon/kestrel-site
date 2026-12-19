@@ -243,7 +243,10 @@ export default function Styleguide() {
           <Accordion
             className="max-w-2xl"
             items={[
-              { q: 'Does the panel animate its height?', a: 'Yes, using a grid row that grows from 0fr to 1fr, so no height is measured in script.' },
+              {
+                q: 'Does the panel animate its height?',
+                a: 'Yes, using a grid row that grows from 0fr to 1fr, so no height is measured in script.',
+              },
               { q: 'Is it keyboard accessible?', a: 'Each header is a button with aria-expanded, and closed panels are inert.' },
               { q: 'Can more than one be open?', a: 'No. Opening one closes the other, which keeps long FAQ lists scannable.' },
             ]}

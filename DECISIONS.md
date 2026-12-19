@@ -48,3 +48,13 @@ Choices made without asking, with the reason for each.
 - **Docs guide cards are informational, not links**, because there are no guide pages behind them. The quick start, guide filter and API list are all live.
 - **AI model names are invented** (Kite, Peregrine). No real model or provider is named.
 - **Extension, changelog, pricing and blog content live in `src/data/`** so pages stay presentational.
+
+## Phase 5: polish and motion
+- **The site stays a client-rendered SPA; no prerendering.** A baseline Lighthouse run on the production build scored 97 for performance, so static prerendering was not worth the hydration risk it adds.
+- **The site origin is read from the build environment.** `vite.config.ts` uses `SITE_URL`, then Netlify's `URL`, then `http://localhost:4173`. Canonical links, Open Graph tags, `sitemap.xml` and `robots.txt` all use it, so a Netlify build gets the right host with no edits.
+- **`sitemap.xml` and `robots.txt` are generated at build time** by a small Vite plugin, which reads blog slugs from `src/data/posts.ts`.
+- **`public/og.png` was rendered once** from `scripts/og-template.html` with a headless browser (1200x630). Re-render it only if the headline changes.
+- **The mobile drawer is a sibling of the header, not a child.** The header's `backdrop-filter` makes it the containing block for `position: fixed` children, which collapsed the drawer and made its links unclickable. An automated click test caught this.
+- **Reveal animations fade opacity in 0.4s** while the rise and unblur take 0.7s, which shortens the moment text is at low contrast.
+- **Prettier was added** (`npm run format`) with single quotes and a 140 character line width.
+- **Reduced motion:** a global CSS rule cuts animation and transition durations, Framer Motion runs with `reducedMotion="user"`, and each scripted demo checks `useReducedMotion` and renders a still frame.

@@ -118,7 +118,10 @@ export function PaletteDemo({ className }: { className?: string }) {
     <div
       role="img"
       aria-label="Animated demo of the Kestrel bar: a query is typed, matching commands appear, and the selected one runs."
-      className={cn('gradient-border relative overflow-hidden rounded-xl bg-ink-850/90 text-left shadow-window backdrop-blur-2xl', className)}
+      className={cn(
+        'gradient-border relative overflow-hidden rounded-xl bg-ink-850/90 text-left shadow-window backdrop-blur-2xl',
+        className,
+      )}
     >
       <div className="flex h-[60px] items-center gap-3 border-b border-white/[0.07] px-5">
         <Icon name="search" size={18} className="shrink-0 text-fg-subtle" />
@@ -131,7 +134,9 @@ export function PaletteDemo({ className }: { className?: string }) {
       </div>
 
       <div className="h-[244px] p-2">
-        <p className="px-3 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-faint">{show ? 'Best matches' : 'Recent'}</p>
+        <p className="px-3 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-faint">
+          {show ? 'Best matches' : 'Recent'}
+        </p>
         <ul key={scene} className={cn('transition-opacity duration-200', show ? 'opacity-100' : 'opacity-0')}>
           {s.rows.map((r, i) => {
             const active = i === sel;
@@ -149,7 +154,11 @@ export function PaletteDemo({ className }: { className?: string }) {
                 <span
                   className={cn(
                     'grid size-8 shrink-0 place-items-center rounded-md shadow-ring transition-colors',
-                    active ? (fired ? 'bg-cyan-400/20 text-cyan-300' : 'bg-violet-500/25 text-violet-200') : 'bg-white/[0.05] text-fg-subtle',
+                    active
+                      ? fired
+                        ? 'bg-cyan-400/20 text-cyan-300'
+                        : 'bg-violet-500/25 text-violet-200'
+                      : 'bg-white/[0.05] text-fg-subtle',
                   )}
                 >
                   <Icon name={active && fired ? 'check' : r.icon} size={16} />

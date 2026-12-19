@@ -27,12 +27,16 @@ const MODES: Record<Mode, { title: string; text: string; points: string[]; mock:
           Where do we set the retry limit for webhooks?
         </p>
         <div className="rounded-lg rounded-tl-sm bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-fg-muted shadow-ring">
-          In <span className="text-fg">config/webhooks.ts</span>, as <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">MAX_ATTEMPTS = 5</code>. The
-          worker overrides it to 8 for the billing queue.
+          In <span className="text-fg">config/webhooks.ts</span>, as{' '}
+          <code className="rounded-sm bg-white/[0.07] px-1 font-mono text-[12px] text-cyan-300">MAX_ATTEMPTS = 5</code>. The worker
+          overrides it to 8 for the billing queue.
         </div>
         <div className="flex flex-wrap gap-2">
           {['config/webhooks.ts:14', 'workers/billing.ts:62', 'docs/webhooks.md'].map((s) => (
-            <span key={s} className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-fg-subtle shadow-ring">
+            <span
+              key={s}
+              className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-fg-subtle shadow-ring"
+            >
               <Icon name="file" size={11} /> {s}
             </span>
           ))}
@@ -43,7 +47,11 @@ const MODES: Record<Mode, { title: string; text: string; points: string[]; mock:
   act: {
     title: 'Act: it asks, then it does',
     text: 'Kestrel AI can run any command you can, from any extension. It always shows the exact command and arguments first, and nothing runs until you press enter.',
-    points: ['Uses every installed extension as a tool', 'Shows the full command before running', 'Destructive actions need a second confirm'],
+    points: [
+      'Uses every installed extension as a tool',
+      'Shows the full command before running',
+      'Destructive actions need a second confirm',
+    ],
     mock: (
       <div className="p-5">
         <div className="rounded-lg bg-ink-950/70 p-4 shadow-[inset_0_0_0_1px_rgba(124,92,255,0.35)]">
@@ -103,7 +111,15 @@ const MODES: Record<Mode, { title: string; text: string; points: string[]; mock:
   },
 };
 
-const MODELS: { name: string; where: string; speed: number; depth: number; context: string; note: string; tone: 'cyan' | 'violet' | 'neutral' }[] = [
+const MODELS: {
+  name: string;
+  where: string;
+  speed: number;
+  depth: number;
+  context: string;
+  note: string;
+  tone: 'cyan' | 'violet' | 'neutral';
+}[] = [
   { name: 'Kite Mini', where: 'On your machine', speed: 5, depth: 2, context: '32k', note: 'Private mode default', tone: 'cyan' },
   { name: 'Kite', where: 'On your machine', speed: 4, depth: 3, context: '64k', note: 'Needs 16 GB memory', tone: 'cyan' },
   { name: 'Peregrine', where: 'Kestrel cloud', speed: 4, depth: 4, context: '200k', note: 'Default on Pro', tone: 'violet' },
@@ -117,7 +133,10 @@ function Meter({ value, tone }: { value: number; tone: 'cyan' | 'violet' | 'neut
       {[1, 2, 3, 4, 5].map((n) => (
         <span
           key={n}
-          className={cn('h-1.5 w-5 rounded-full', n <= value ? (tone === 'cyan' ? 'bg-cyan-400' : tone === 'violet' ? 'bg-violet-400' : 'bg-fg-muted') : 'bg-white/[0.08]')}
+          className={cn(
+            'h-1.5 w-5 rounded-full',
+            n <= value ? (tone === 'cyan' ? 'bg-cyan-400' : tone === 'violet' ? 'bg-violet-400' : 'bg-fg-muted') : 'bg-white/[0.08]',
+          )}
         />
       ))}
     </span>
@@ -125,9 +144,21 @@ function Meter({ value, tone }: { value: number; tone: 'cyan' | 'violet' | 'neut
 }
 
 const PRIVACY: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'cpu', title: 'Private mode runs on your machine', text: 'Flip one switch and every request is answered by a model on your own hardware. The network is never touched.' },
-  { icon: 'lock', title: 'Your data never trains a model', text: 'Not ours, not anyone else\'s. Cloud requests are processed, answered and discarded within 30 days.' },
-  { icon: 'eye', title: 'Everything it did is on record', text: 'Each file it read and each command it ran is written to a local log you can search, export or wipe.' },
+  {
+    icon: 'cpu',
+    title: 'Private mode runs on your machine',
+    text: 'Flip one switch and every request is answered by a model on your own hardware. The network is never touched.',
+  },
+  {
+    icon: 'lock',
+    title: 'Your data never trains a model',
+    text: "Not ours, not anyone else's. Cloud requests are processed, answered and discarded within 30 days.",
+  },
+  {
+    icon: 'eye',
+    title: 'Everything it did is on record',
+    text: 'Each file it read and each command it ran is written to a local log you can search, export or wipe.',
+  },
 ];
 
 const PROMPTS: { icon: IconName; text: string; keys: string }[] = [
@@ -142,7 +173,8 @@ const PROMPTS: { icon: IconName; text: string; keys: string }[] = [
 export default function AI() {
   useSeo({
     title: 'Kestrel AI',
-    description: 'Kestrel AI answers from your own files, runs extension commands after showing you what it will do, and can run entirely on your machine in private mode.',
+    description:
+      'Kestrel AI answers from your own files, runs extension commands after showing you what it will do, and can run entirely on your machine in private mode.',
     path: '/ai',
   });
   const [mode, setMode] = useState<Mode>('ask');
@@ -161,8 +193,8 @@ export default function AI() {
               An assistant <GradientText>with hands.</GradientText>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lead text-fg-muted">
-              Kestrel AI reads what you point it at and runs the commands you already trust. It shows its work, asks before it
-              acts, and can stay entirely on your machine.
+              Kestrel AI reads what you point it at and runs the commands you already trust. It shows its work, asks before it acts, and can
+              stay entirely on your machine.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button to="/download" size="lg" icon="sparkles">
@@ -207,7 +239,12 @@ export default function AI() {
           </Reveal>
           <Reveal delay={0.12} className="mt-8">
             <Card gradientBorder innerClassName="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-2 lg:gap-14">
-              <m.div key={`${mode}-copy`} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, ease: EASE }}>
+              <m.div
+                key={`${mode}-copy`}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, ease: EASE }}
+              >
                 <h3 className="text-h3 md:text-[28px]">{current.title}</h3>
                 <p className="mt-4 text-base leading-relaxed text-fg-muted">{current.text}</p>
                 <ul className="mt-6 space-y-3 text-sm text-fg-muted">
@@ -316,7 +353,11 @@ export default function AI() {
       <Section id="prompts" className="scroll-mt-16 !pt-0">
         <Container>
           <Reveal>
-            <SectionHeading eyebrow="Saved prompts" title="Six to start with. Write the rest yourself." lead="A saved prompt is a command with a keyword. Select some text, type the keyword, press enter." />
+            <SectionHeading
+              eyebrow="Saved prompts"
+              title="Six to start with. Write the rest yourself."
+              lead="A saved prompt is a command with a keyword. Select some text, type the keyword, press enter."
+            />
           </Reveal>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PROMPTS.map((p, i) => (

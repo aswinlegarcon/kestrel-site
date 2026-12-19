@@ -20,7 +20,10 @@ export function PlanCard({ plan, yearly = true, compact }: Props) {
       innerClassName={cn('flex h-full flex-col p-7', plan.featured && 'lg:py-10')}
     >
       {plan.featured && (
-        <div aria-hidden className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-violet-300 to-transparent" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-violet-300 to-transparent"
+        />
       )}
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-fg">{plan.name}</h3>
@@ -37,7 +40,11 @@ export function PlanCard({ plan, yearly = true, compact }: Props) {
         <span className="font-mono text-xs text-fg-subtle">{plan.unit}</span>
       </p>
       <p className="mt-2 h-5 font-mono text-xs text-fg-subtle">
-        {paid ? (yearly ? `billed yearly · $${plan.yearly * 12}${plan.id === 'team' ? ' per seat' : ''}` : 'billed monthly · cancel any time') : 'no card, no account'}
+        {paid
+          ? yearly
+            ? `billed yearly · $${plan.yearly * 12}${plan.id === 'team' ? ' per seat' : ''}`
+            : 'billed monthly · cancel any time'
+          : 'no card, no account'}
       </p>
 
       <Button to={plan.cta.to} variant={plan.featured ? 'primary' : 'secondary'} className="mt-7 w-full" size="lg">
@@ -47,7 +54,12 @@ export function PlanCard({ plan, yearly = true, compact }: Props) {
       <ul className="mt-8 space-y-3 text-sm text-fg-muted">
         {items.map((h) => (
           <li key={h} className="flex gap-3">
-            <span className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full', plan.featured ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.08] text-fg-muted')}>
+            <span
+              className={cn(
+                'mt-0.5 grid size-4 shrink-0 place-items-center rounded-full',
+                plan.featured ? 'bg-violet-500/25 text-violet-200' : 'bg-white/[0.08] text-fg-muted',
+              )}
+            >
               <Icon name="check" size={10} strokeWidth={2.6} />
             </span>
             {h}
