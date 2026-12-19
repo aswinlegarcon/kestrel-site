@@ -20,3 +20,11 @@ Choices made without asking, with the reason for each.
 - **Primary button fill is `#6B4BF6`**, one step darker than the brand violet `#7C5CFF`, because white text on `#7C5CFF` is 4.3:1 and fails WCAG AA. The brand violet is used for glows, rings and accents.
 - **A pointer-tracked spotlight on cards** is added even though the reference does not have one site-wide, because the brief asks for it.
 - **Every company, person, extension, statistic and quote on the site is invented.** The footer says so, so nobody mistakes the testimonials or numbers for real ones.
+
+## Phase 2: foundation
+- **The command palette (Cmd/Ctrl+K) was built here, not in phase 5**, because the navbar's "Jump to..." button needs it to exist.
+- **Tabs slide their pill with measured offsets and a CSS transition** instead of Framer Motion's layout animation. Layout animation needs the larger `domMax` feature bundle; the site ships the smaller `domAnimation` bundle through `LazyMotion`.
+- **Accordion height animates with CSS grid rows (0fr to 1fr)**, so no JavaScript measures heights.
+- **Icons are an original 60-glyph stroke set** in `Icon.tsx`. No icon library and no brand logos (the download page uses generic device glyphs and text labels for operating systems).
+- **Page transitions are enter-only** (fade and 8px rise keyed on the path). Exit animations with lazy routes and Suspense caused more risk than value.
+- **SEO tags are set per page by a small `useSeo` hook**, with static defaults in `index.html` for crawlers that do not run scripts.

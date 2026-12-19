@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: #0b0b10;
+  --violet: #7c5cff;
+  --cyan: #2ee6d6;
+  --nav-h: 64px;
+}
+
+@layer base {
+  html {
+    background: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--nav-h) + 24px);
+  }
+
+  body {
+    @apply min-h-screen bg-ink-900 font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss03', 'calt';
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.45);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9881ff;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  pre {
+    @apply font-mono;
+  }
+
+  /* thin dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+}
+
+@layer components {
+  /* Eyebrow label: the mono "engineering voice" above headings */
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase text-violet-300;
+    letter-spacing: 0.14em;
+  }
+
+  /* Prose for blog, legal and changelog bodies */
+  .prose-kestrel {
+    @apply text-[17px] leading-[1.75] text-fg-muted;
+  }
+  .prose-kestrel > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-kestrel h2 {
+    @apply mt-14 scroll-mt-28 text-[26px] font-semibold leading-tight tracking-tight text-fg;
+  }
+  .prose-kestrel h3 {
+    @apply mt-10 text-xl font-semibold tracking-tight text-fg;
+  }
+  .prose-kestrel strong {
+    @apply font-semibold text-fg;
+  }
+  .prose-kestrel a {
+    @apply text-violet-300 underline decoration-violet-500/50 underline-offset-4 transition-colors hover:text-fg;
+  }
+  .prose-kestrel ul {
+    @apply list-none space-y-2 pl-0;
+  }
+  .prose-kestrel ul > li {
+    @apply relative pl-6;
+  }
+  .prose-kestrel ul > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.72em] h-px w-3 bg-violet-400;
+  }
+  .prose-kestrel ol {
+    @apply list-decimal space-y-2 pl-5 marker:font-mono marker:text-sm marker:text-fg-subtle;
+  }
+  .prose-kestrel code {
+    @apply rounded-sm bg-white/[0.07] px-1.5 py-0.5 text-[0.85em] text-cyan-300;
+  }
+  .prose-kestrel pre {
+    @apply overflow-x-auto rounded-lg bg-ink-950 p-5 text-sm leading-relaxed text-fg-muted shadow-ring;
+  }
+  .prose-kestrel pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .prose-kestrel blockquote {
+    @apply border-l-2 border-violet-500 pl-5 text-xl leading-snug text-fg;
+  }
+}
+
+@layer utilities {
+  /* --- Textures ------------------------------------------------------- */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.22;
+  }
+
+  /* --- Masks ---------------------------------------------------------- */
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
+    mask-image: linear-gradient(180deg, #000 60%, transparent);
+  }
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  /* turns a filled box into a 1px ring: used for gradient and spotlight borders */
+  .mask-border {
+    padding: 1px;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* --- Gradient border ------------------------------------------------ */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.7), rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(46, 230, 214, 0.55));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* --- Glows ---------------------------------------------------------- */
+  .glow-violet {
+    background: radial-gradient(closest-side, rgba(124, 92, 255, 0.5), transparent);
+    filter: blur(40px);
+  }
+  .glow-cyan {
+    background: radial-gradient(closest-side, rgba(46, 230, 214, 0.38), transparent);
+    filter: blur(40px);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, #c9bcff 0%, #9881ff 35%, #2ee6d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  }
+
+  .pause-on-hover:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
