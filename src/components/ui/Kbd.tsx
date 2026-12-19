@@ -22,6 +22,8 @@ const sizes = {
 /** A physical-feeling keycap. Presses down on hover/active. */
 export function Kbd({ children, size = 'sm', glow, wide, className }: Props) {
   const flat = size === 'xs' || size === 'sm';
+  // Symbol legends (command, option, arrows) are tiny in the mono face, so set them in the sans.
+  const symbol = typeof children === 'string' && /^[^\w\s]$/u.test(children);
   return (
     <kbd
       className={cn(
@@ -33,6 +35,7 @@ export function Kbd({ children, size = 'sm', glow, wide, className }: Props) {
         glow === true && 'text-white ring-1 ring-violet-400/70 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(124,92,255,0.6),0_3px_0_#050508,0_0_28px_-2px_rgba(124,92,255,0.75)]',
         glow === 'cyan' && 'text-white ring-1 ring-cyan-400/70 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(46,230,214,0.5),0_3px_0_#050508,0_0_28px_-2px_rgba(46,230,214,0.6)]',
         sizes[size],
+        symbol && (flat ? 'font-sans' : 'font-sans text-[1.25em]'),
         wide && 'px-6',
         className,
       )}

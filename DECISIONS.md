@@ -28,3 +28,12 @@ Choices made without asking, with the reason for each.
 - **Icons are an original 60-glyph stroke set** in `Icon.tsx`. No icon library and no brand logos (the download page uses generic device glyphs and text labels for operating systems).
 - **Page transitions are enter-only** (fade and 8px rise keyed on the path). Exit animations with lazy routes and Suspense caused more risk than value.
 - **SEO tags are set per page by a small `useSeo` hook**, with static defaults in `index.html` for crawlers that do not run scripts.
+
+## Phase 3: home page
+- **Hero headline is "Think it. Type it. Done."** with the live launcher demo directly under the buttons. The reference keeps its product shot below the fold; Kestrel shows the product first.
+- **Hero artwork is CSS only**: two drifting aurora lights, a masked grid, a perspective grid floor, six floating keycaps and a noise film. No canvas, WebGL or 3D.
+- **Every product illustration is live HTML/CSS** driven by small scripted loops (typing, selection, tiling layouts). With `prefers-reduced-motion` each one renders a still final frame.
+- **Fictional addresses use the reserved `.example` domain** (for instance `ci.acme.example`) so no mock URL can point at a real site.
+- **Extension cards put "Install" in the footer row**, because at four columns the name was being truncated next to it.
+- **`.grid > *` and `.flex > *` get `min-width: 0` globally**, and sections clip horizontal overflow, which removed the mobile overflow caused by long code lines and decorative glows.
+- **Full-page screenshots sometimes show blank patches** where a blurred or animated layer was mid-frame. Viewport screenshots of the same spot are correct, so those are treated as the source of truth during review.

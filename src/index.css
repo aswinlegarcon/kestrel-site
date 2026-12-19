@@ -52,6 +52,13 @@
     @apply font-mono;
   }
 
+  /* grid and flex children may shrink below their content width, so long code lines and
+     truncated labels never widen the page on small screens */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+
   /* thin dark scrollbars */
   * {
     scrollbar-width: thin;

@@ -19,7 +19,7 @@ type SectionProps = HTMLAttributes<HTMLElement> & { tight?: boolean };
 export function Section({ tight, className, ...rest }: SectionProps) {
   return (
     <section
-      className={cn('relative', tight ? 'py-14 md:py-20' : 'py-20 md:py-28 lg:py-36', className)}
+      className={cn('relative overflow-x-clip', tight ? 'py-14 md:py-20' : 'py-20 md:py-28 lg:py-36', className)}
       {...rest}
     />
   );
