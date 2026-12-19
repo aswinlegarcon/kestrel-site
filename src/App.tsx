@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { domAnimation, LazyMotion, m, MotionConfig } from 'framer-motion';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/layout/Footer';
@@ -7,6 +7,11 @@ import { Navbar } from './components/layout/Navbar';
 import { EASE } from './components/ui/Motion';
 import Home from './pages/Home';
 
+const Extensions = lazy(() => import('./pages/Extensions'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Teams = lazy(() => import('./pages/Teams'));
+const AI = lazy(() => import('./pages/AI'));
+const Changelog = lazy(() => import('./pages/Changelog'));
 const Styleguide = lazy(() => import('./pages/Styleguide'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -63,6 +68,12 @@ export default function App() {
           <Routes>
             <Route element={<Shell />}>
               <Route index element={<Home />} />
+              <Route path="extensions" element={<Extensions />} />
+              <Route path="pricing" element={<Pricing />} />
+              <Route path="teams" element={<Teams />} />
+              <Route path="ai" element={<AI />} />
+              <Route path="pro" element={<Navigate to="/pricing" replace />} />
+              <Route path="changelog" element={<Changelog />} />
               <Route path="styleguide" element={<Styleguide />} />
               <Route path="*" element={<NotFound />} />
             </Route>
