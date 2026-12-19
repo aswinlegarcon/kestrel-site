@@ -9,8 +9,8 @@
 | 4. All other pages | done | 2026-12-20 01:09 |
 | 5. Polish and motion | done | 2026-12-20 01:19 |
 | 6. Verification loop | done | 2026-12-20 01:30 |
-| 7. Deploy to Netlify | pending | |
-| Final report | pending | |
+| 7. Deploy to Netlify | blocked: CLI not signed in (see BLOCKERS.md) | 2026-12-20 01:36 |
+| Final report | done | 2026-12-20 01:36 |
 
 ## Log
 
@@ -21,3 +21,5 @@
 - 2026-12-20 01:09 Phase 4: `/extensions` (42 invented extensions, search, category chips, sort), `/pricing` (billing toggle, plans, enterprise, comparison table, FAQ), `/teams`, `/ai`, `/changelog` (6 releases, platform filter), `/blog` and `/blog/:slug` (7 posts), `/manifesto`, `/download` (OS detection), `/docs`, `/about`, `/legal/privacy`, `/legal/terms`, custom 404.
 - 2026-12-20 01:19 Phase 5: responsive pass on 16 routes at 390, 768, 1024, 1440 and 1920 (no horizontal overflow), mobile drawer fix, interaction tests (palette, drawer, search, billing toggle, hash links), sitemap.xml, robots.txt, 1200x630 Open Graph image, per-page SEO tags, Prettier.
 - 2026-12-20 01:30 Phase 6: every route opened at 390, 768, 1024, 1440 and 1920 on the production build; link, image and console crawl (51 links, none broken, no errors); reduced-motion check; Lighthouse on 15 routes, then fixes for heading order, a definition list, a layout shift on `/download` and the route-loading fallback, and a re-run.
+- 2026-12-20 01:36 Phase 7: `netlify.toml` written and validated with an offline Netlify build; README updated. The deploy itself is blocked because the Netlify CLI is not signed in, so there is no live URL and no live-site re-check.
+- 2026-12-20 01:36 Final report written. Final Lighthouse pass on 16 routes: lowest scores on real pages are 96 performance, 100 accessibility, 100 best practices, 100 SEO.

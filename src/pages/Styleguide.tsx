@@ -1,5 +1,9 @@
 import { useState, type ReactNode } from 'react';
+import { KeyCluster } from '../components/mock/KeyCluster';
+import { PaletteDemo } from '../components/mock/PaletteDemo';
+import { ExtensionCard } from '../components/sections/ExtensionCard';
 import { PageHero } from '../components/sections/PageHero';
+import { PlanCard } from '../components/sections/PlanCard';
 import { Accordion } from '../components/ui/Accordion';
 import { Badge } from '../components/ui/Badge';
 import { Button, TextLink } from '../components/ui/Button';
@@ -11,6 +15,8 @@ import { Logo, LogoMark } from '../components/ui/Logo';
 import { Marquee, Reveal } from '../components/ui/Motion';
 import { Tabs } from '../components/ui/Tabs';
 import { Window } from '../components/ui/Window';
+import { EXTENSIONS } from '../data/extensions';
+import { PLANS } from '../data/pricing';
 import { useSeo } from '../lib/seo';
 
 const COLORS: { group: string; swatches: { name: string; value: string }[] }[] = [
@@ -318,6 +324,32 @@ export default function Styleguide() {
               </li>
             ))}
           </ul>
+        </Block>
+
+        <Block id="extension-card" title="Extension card" note="ExtensionCard: full and compact">
+          <div className="grid gap-5 md:grid-cols-3">
+            <ExtensionCard ext={EXTENSIONS[0]} />
+            <ExtensionCard ext={EXTENSIONS[21]} />
+            <ExtensionCard ext={EXTENSIONS[2]} compact />
+          </div>
+        </Block>
+
+        <Block id="plan-card" title="Plan card" note="PlanCard: the featured plan takes the gradient border">
+          <div className="grid items-stretch gap-5 lg:grid-cols-3">
+            {PLANS.map((p) => (
+              <PlanCard key={p.id} plan={p} compact />
+            ))}
+          </div>
+        </Block>
+
+        <Block id="launcher" title="Launcher demo" note="PaletteDemo: a scripted loop, still under reduced motion">
+          <div className="mx-auto max-w-[720px]">
+            <PaletteDemo />
+          </div>
+        </Block>
+
+        <Block id="key-cluster" title="Key cluster" note="KeyCluster: hover or focus a shortcut">
+          <KeyCluster />
         </Block>
 
         <Block id="heading" title="Section heading" note="SectionHeading">

@@ -68,3 +68,11 @@ Choices made without asking, with the reason for each.
 - **`/download` keeps its lead text fixed** and shows the detected platform on its own fixed-height line, which removed a 0.10 layout shift when detection finished.
 - **The 404 page scores 66 for SEO on purpose.** It is marked `noindex`, which is correct for a page that should not be indexed, and Lighthouse counts that against it.
 - **Inner pages have a later largest paint than the home page** (about 2.7 s against 0.9 s in the throttled test) because each is a lazily loaded chunk. Performance still scores 95 or more, so the smaller first download was kept.
+
+## Phase 7: deploy
+- **Not deployed.** The Netlify CLI has no session and no token on this machine, and `netlify login` needs the account owner to approve access in a browser. Per the instruction to leave Netlify alone if it is not accessible, nothing was deployed and no other host was substituted. `BLOCKERS.md` has the three commands that finish it.
+- **`netlify.toml` uses redirect rules in the file as well as `public/_redirects`.** Both carry the SPA rule `/* /index.html 200`; the TOML also holds the short-URL redirects, security headers and cache headers. The config was validated with `netlify build --offline`.
+- **A Content-Security-Policy is set** (`default-src 'self'`, inline styles allowed because Framer Motion and the hero use style attributes, `data:` images allowed for the noise texture). It could not be exercised locally because `vite preview` does not send Netlify headers, so check the first deploy's console for CSP reports.
+- **Continuous deploys from GitHub are not linked.** That also needs a signed-in Netlify session.
+- **The README says "not deployed yet" where the live URL belongs**, rather than a guessed address.
+- **The styleguide gained four composite blocks** (extension card, plan card, launcher demo, key cluster) so it shows every reusable piece, not only the primitives.
