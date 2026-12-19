@@ -1,0 +1,18 @@
+# Progress
+
+| Phase | Status | Finished |
+| --- | --- | --- |
+| Setup: repo, stack, tracking files | done | 2026-12-20 00:39 |
+| 1. Research and design system | done | 2026-12-20 00:39 |
+| 2. Foundation | pending | |
+| 3. Home page | pending | |
+| 4. All other pages | pending | |
+| 5. Polish and motion | pending | |
+| 6. Verification loop | pending | |
+| 7. Deploy to Netlify | pending | |
+| Final report | pending | |
+
+## Log
+
+- 2026-12-20 00:39 Setup: created the public repo, installed the stack.
+- 2026-12-20 00:39 Phase 1: captured 32 reference pages at 1440px and 390px (screenshots and computed-style dumps kept locally in `/research`, which is git-ignored), wrote the analysis, wrote `DESIGN_SYSTEM.md`.
