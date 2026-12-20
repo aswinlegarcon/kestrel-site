@@ -9,7 +9,7 @@
 | 4. All other pages | done | 2026-12-20 01:09 |
 | 5. Polish and motion | done | 2026-12-20 01:19 |
 | 6. Verification loop | done | 2026-12-20 01:30 |
-| 7. Deploy to Netlify | blocked: CLI not signed in (see BLOCKERS.md) | 2026-12-20 01:36 |
+| 7. Deploy to Netlify | done (deploy-on-push link still open, see BLOCKERS.md) | 2026-12-20 10:55 |
 | Final report | done | 2026-12-20 01:36 |
 
 ## Log
@@ -23,3 +23,4 @@
 - 2026-12-20 01:30 Phase 6: every route opened at 390, 768, 1024, 1440 and 1920 on the production build; link, image and console crawl (51 links, none broken, no errors); reduced-motion check; Lighthouse on 15 routes, then fixes for heading order, a definition list, a layout shift on `/download` and the route-loading fallback, and a re-run.
 - 2026-12-20 01:36 Phase 7: `netlify.toml` written and validated with an offline Netlify build; README updated. The deploy itself is blocked because the Netlify CLI is not signed in, so there is no live URL and no live-site re-check.
 - 2026-12-20 01:36 Final report written. Final Lighthouse pass on 16 routes: lowest scores on real pages are 96 performance, 100 accessibility, 100 best practices, 100 SEO.
+- 2026-12-20 10:55 Phase 7 completed after the Netlify sign-in: created `kestrel-1f7462`, deployed with the CLI, checked the live site, fixed two Content-Security-Policy problems found there, redeployed. Live at https://kestrel-1f7462.netlify.app.

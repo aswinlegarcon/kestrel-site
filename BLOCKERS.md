@@ -2,29 +2,28 @@
 
 Things that could not be completed after at least three attempts.
 
-## 1. Netlify deploy: the CLI is not signed in
+## 1. Continuous deploys from GitHub are not linked
 
-**Status:** not deployed. Everything else for the deploy is ready.
+**Status:** open. The site itself is deployed at https://kestrel-1f7462.netlify.app; only the automatic deploy-on-push link is missing.
 
 **What was tried**
 
-1. `netlify status` and `netlify sites:list` (through `npx netlify-cli`, version 27.31.0). Both answer "Not logged in" / "Authentication required".
-2. Looked for an existing session: `~/.config/netlify/config.json` holds only a CLI id and a telemetry flag, with no user or token, and no `NETLIFY_AUTH_TOKEN` is set in the environment.
-3. `netlify login` is the only remaining route. It opens a browser page where the account owner must approve access for the CLI. That is an authorisation on your Netlify account, so it was left for you, as you asked ("if Netlify cannot be accessible, leave that part alone").
+1. `netlify init --git-remote-name origin` with no terminal attached. The CLI answered that project setup asks questions and there is no terminal to answer them in, so it skipped the Git step.
+2. `netlify sites:create` has no flag that connects a repository without prompts.
+3. Checked the site through the Netlify API afterwards: no repository is attached.
 
-No other host was used in its place.
+Connecting a repository makes Netlify ask for access to your GitHub account, which has to be approved by you.
 
-**To finish it (about two minutes)**
+**To finish it**
+
+Run this in a real terminal and follow the prompts (choose the existing project `kestrel-1f7462`):
 
 ```bash
-cd ~/kestrel-site
-npx netlify-cli login
-npx netlify-cli sites:create --name kestrel-$(openssl rand -hex 3)
-npx netlify-cli deploy --build --prod
+cd ~/kestrel-site && npx netlify-cli init
 ```
 
-`netlify.toml` already sets the build command, the publish folder, the SPA redirect, security headers and cache headers. The build reads Netlify's `URL` variable, so canonical links, Open Graph tags, `sitemap.xml` and `robots.txt` pick up the live address by themselves.
+Or in the Netlify dashboard: Project configuration, Build and deploy, Link repository. Until then, deploy by hand with `npx netlify-cli deploy --build --prod`.
 
-For continuous deploys from GitHub, link the repository in the Netlify dashboard (Site configuration, Build and deploy, Link repository) or run `npx netlify-cli init` and choose the existing site.
+## Resolved
 
-After the first deploy, put the live URL at the top of `README.md` where it currently says "not deployed yet".
+- **Netlify deploy (CLI not signed in).** Resolved once you ran `netlify login`. The site was created as `kestrel-1f7462` and deployed with `netlify deploy --build --prod`.

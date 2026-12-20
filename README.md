@@ -1,6 +1,6 @@
 # Kestrel
 
-- **Live site:** not deployed yet. The Netlify CLI on this machine is not signed in; see [BLOCKERS.md](BLOCKERS.md) for the three commands that finish it.
+- **Live site:** https://kestrel-1f7462.netlify.app
 - **Repository:** https://github.com/aswinlegarcon/kestrel-site
 
 An original marketing site for **Kestrel**, a fictional keyboard-driven command launcher for developers.

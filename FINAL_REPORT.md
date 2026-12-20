@@ -2,9 +2,9 @@
 
 ## Outcome
 
-The Kestrel site is built, verified and pushed. **It is not deployed**: the Netlify CLI on this machine is not signed in, and signing in needs you to approve access in a browser. Everything the deploy needs is committed, and three commands finish it (see Blockers).
+The Kestrel site is built, verified, pushed and **live on Netlify**. One optional item is open: deploy-on-push from GitHub is not linked, because that setup needs an interactive terminal (see Blockers).
 
-- **Live Netlify URL:** none yet
+- **Live Netlify URL:** https://kestrel-1f7462.netlify.app
 - **GitHub:** https://github.com/aswinlegarcon/kestrel-site
 
 ## Pages built
@@ -61,6 +61,19 @@ Across the 15 real pages the lowest scores are **96 performance, 100 accessibili
 - These numbers come from a local server. A real deploy adds network distance and Netlify's compression and caching, so expect small differences.
 - The first pass found accessibility as low as 88 (`/about`) and layout shift of 0.07 to 0.10 on inner pages. Those were fixed and re-measured; `DECISIONS.md` lists each fix.
 
+### Live site
+
+Measured against https://kestrel-1f7462.netlify.app after the final deploy:
+
+| Route | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 93 | 100 | 100 | 100 |
+| `/pricing` | 98 | 100 | 100 | 100 |
+| `/extensions` | 99 | 100 | 100 | 100 |
+| `/blog/the-28-millisecond-bar` | 95 | 100 | 100 | 100 |
+
+The home page scores lower live than locally (93 against 98) because of main-thread time during the hero animation under CPU throttling; it varies by a few points between runs.
+
 ## Verification that was run
 
 - Every route opened at 390, 768, 1024, 1440 and 1920 px on the production build: no horizontal overflow, no console errors or warnings.
@@ -68,6 +81,8 @@ Across the 15 real pages the lowest scores are **96 performance, 100 accessibili
 - Interaction tests: palette open, search, navigate and close; mobile drawer open and navigate; extension search and empty state; billing toggle; hash links.
 - Reduced motion: the launcher demo holds a still frame and no CSS animation runs.
 - `robots.txt`, `sitemap.xml` (21 URLs), `og.png` and `favicon.svg` all return 200 with the right content type.
+- **Live site:** home, pricing, extensions and an unknown path (custom 404) were opened in the browser at 390 and 1440 px with a clean console; `/pro`, `/privacy` and `/terms` return 301; security and cache headers are present; hashed assets are served with Brotli and a one-year immutable cache; canonical links, `robots.txt` and the sitemap carry the live host; a crawl of 51 links found none broken.
+- **Found and fixed on the first live deploy:** the Content-Security-Policy blocked a font that the build had inlined as a `data:` URI, and blocked the inline script of the badge Netlify adds to free-plan sites. The build no longer inlines fonts, and the policy allows that one script by its hash.
 
 ## What was skipped or simplified
 
@@ -78,7 +93,7 @@ Across the 15 real pages the lowest scores are **96 performance, 100 accessibili
 - **Reference pages with no Kestrel counterpart** were not rebuilt: hardware keyboard, wallpapers, merchandise, iOS app, press, customer stories, comparison pages. Careers and contact live on `/about`.
 - **No prerendering.** The site is a client-rendered single-page app. It scored well enough without it.
 - **The download button, newsletter form and docs guide cards have no backend.** The button explains that Kestrel is fictional, the form confirms locally, and the guide cards are informational.
-- **Netlify deploy and the GitHub-to-Netlify link** were not done (see below), so the live-site re-check of home, pricing, extensions and a 404 was done on the local production build only.
+- **Deploy-on-push from GitHub** is not linked (see below). Deploys were made with the Netlify CLI.
 
 ## Originality
 
@@ -88,29 +103,28 @@ No text, image, icon, logo or other asset was taken from the reference site, and
 
 Things that could not be completed after at least three attempts.
 
-### 1. Netlify deploy: the CLI is not signed in
+### 1. Continuous deploys from GitHub are not linked
 
-**Status:** not deployed. Everything else for the deploy is ready.
+**Status:** open. The site itself is deployed at https://kestrel-1f7462.netlify.app; only the automatic deploy-on-push link is missing.
 
 **What was tried**
 
-1. `netlify status` and `netlify sites:list` (through `npx netlify-cli`, version 27.31.0). Both answer "Not logged in" / "Authentication required".
-2. Looked for an existing session: `~/.config/netlify/config.json` holds only a CLI id and a telemetry flag, with no user or token, and no `NETLIFY_AUTH_TOKEN` is set in the environment.
-3. `netlify login` is the only remaining route. It opens a browser page where the account owner must approve access for the CLI. That is an authorisation on your Netlify account, so it was left for you, as you asked ("if Netlify cannot be accessible, leave that part alone").
+1. `netlify init --git-remote-name origin` with no terminal attached. The CLI answered that project setup asks questions and there is no terminal to answer them in, so it skipped the Git step.
+2. `netlify sites:create` has no flag that connects a repository without prompts.
+3. Checked the site through the Netlify API afterwards: no repository is attached.
 
-No other host was used in its place.
+Connecting a repository makes Netlify ask for access to your GitHub account, which has to be approved by you.
 
-**To finish it (about two minutes)**
+**To finish it**
+
+Run this in a real terminal and follow the prompts (choose the existing project `kestrel-1f7462`):
 
 ```bash
-cd ~/kestrel-site
-npx netlify-cli login
-npx netlify-cli sites:create --name kestrel-$(openssl rand -hex 3)
-npx netlify-cli deploy --build --prod
+cd ~/kestrel-site && npx netlify-cli init
 ```
 
-`netlify.toml` already sets the build command, the publish folder, the SPA redirect, security headers and cache headers. The build reads Netlify's `URL` variable, so canonical links, Open Graph tags, `sitemap.xml` and `robots.txt` pick up the live address by themselves.
+Or in the Netlify dashboard: Project configuration, Build and deploy, Link repository. Until then, deploy by hand with `npx netlify-cli deploy --build --prod`.
 
-For continuous deploys from GitHub, link the repository in the Netlify dashboard (Site configuration, Build and deploy, Link repository) or run `npx netlify-cli init` and choose the existing site.
+### Resolved
 
-After the first deploy, put the live URL at the top of `README.md` where it currently says "not deployed yet".
+- **Netlify deploy (CLI not signed in).** Resolved once you ran `netlify login`. The site was created as `kestrel-1f7462` and deployed with `netlify deploy --build --prod`.

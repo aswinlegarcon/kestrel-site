@@ -76,3 +76,12 @@ Choices made without asking, with the reason for each.
 - **Continuous deploys from GitHub are not linked.** That also needs a signed-in Netlify session.
 - **The README says "not deployed yet" where the live URL belongs**, rather than a guessed address.
 - **The styleguide gained four composite blocks** (extension card, plan card, launcher demo, key cluster) so it shows every reusable piece, not only the primitives.
+
+## Phase 7: deploy (completed after sign-in)
+- **Site name is `kestrel-1f7462`** (random suffix, as the brief asks), on the account's only team.
+- **Deployed with `netlify deploy --build --prod`.** The build picked up Netlify's `URL`, so canonical links, Open Graph tags, the sitemap and `robots.txt` carry the live host without any edit.
+- **Fonts are never inlined** (`assetsInlineLimit: 0` in `vite.config.ts`). Vite had inlined one small font subset as a `data:` URI, which the policy's `font-src 'self'` blocked on the live site.
+- **The Content-Security-Policy allows one inline script by hash.** Netlify adds a badge to sites on the free plan; its inline script was being blocked and logged an error on every page. The hash in `netlify.toml` allows exactly that script. If Netlify changes it, the console prints the new hash.
+- **`interest-cohort` was removed from `Permissions-Policy`.** Current Chrome does not recognise it and logs a warning.
+- **Deploy-on-push is not linked.** `netlify init` cannot connect a repository without an interactive terminal. See `BLOCKERS.md`.
+- **`netlify init` side effects were undone.** Without being asked, it added a Netlify MCP server to Claude Code's local config for this folder and installed 16 Netlify skills under `.claude/skills`. Both were removed, since neither was requested. To have them, run `npx netlify-cli init` yourself.

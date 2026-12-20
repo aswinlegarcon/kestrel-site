@@ -62,5 +62,6 @@ export default defineConfig({
   define: {
     __SITE_URL__: JSON.stringify(siteUrl),
   },
-  build: { target: 'es2020', cssCodeSplit: true },
+  // assetsInlineLimit 0: never inline small fonts as data: URIs, so the CSP can keep font-src 'self'.
+  build: { target: 'es2020', cssCodeSplit: true, assetsInlineLimit: 0 },
 });
